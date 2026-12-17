@@ -11,7 +11,7 @@ html,body{margin:0}
 body{font-family:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;word-break:keep-all}
 .hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(56,98,180,.45),transparent 60%),radial-gradient(800px 400px at 0% 120%,rgba(16,122,98,.28),transparent 60%),var(--bg);color:#fff;padding:56px 20px 120px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000 30%,transparent);pointer-events:none}
-.wrap{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.wrap{max-width:1200px;margin:0 auto;position:relative;z-index:1}
 .top{display:flex;align-items:center;gap:12px;margin-bottom:48px}
 .mark{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center}
 .mark svg{width:22px;height:22px}
@@ -20,7 +20,7 @@ body{font-family:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo
 .eyebrow{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.18em;color:#8fb0ff;text-transform:uppercase;margin:0 0 14px}
 h1{font-size:clamp(28px,4.4vw,42px);line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
 .lead{font-size:15px;line-height:1.7;color:rgba(255,255,255,.7);margin:0;max-width:560px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:-76px;padding:0 20px;max-width:1120px;margin-left:auto;margin-right:auto;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-76px;padding:0 20px;max-width:1240px;margin-left:auto;margin-right:auto;position:relative;z-index:2}
 .card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px 22px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(15,22,35,.04),0 12px 32px -12px rgba(15,22,35,.18);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;overflow:hidden;min-height:268px}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac)}
 .card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(15,22,35,.05),0 24px 48px -16px rgba(15,22,35,.28);border-color:color-mix(in srgb,var(--ac) 35%,var(--line))}
@@ -36,8 +36,9 @@ h1{font-size:clamp(28px,4.4vw,42px);line-height:1.2;font-weight:700;letter-spaci
 .go i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;transition:transform .25s,background .25s}
 .go i svg{width:15px;height:15px}
 .card:hover .go i{transform:translateX(3px);background:var(--ac)}
-.risk{--ac:#0f7a5f}.fire{--ac:#d1452f}.iso{--ac:#2f5bd3}
-.foot{max-width:1080px;margin:36px auto 0;padding:0 20px 48px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--ink3);font-size:12.5px;line-height:1.6}
+.risk{--ac:#0f7a5f}.fire{--ac:#d1452f}.iso{--ac:#2f5bd3}.eq{--ac:#9a5b00}
+@media(max-width:1180px) and (min-width:901px){.grid{grid-template-columns:repeat(2,1fr)}}
+.foot{max-width:1200px;margin:36px auto 0;padding:0 20px 48px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--ink3);font-size:12.5px;line-height:1.6}
 .foot .note{display:flex;gap:10px;align-items:flex-start;max-width:640px}
 .foot .note svg{width:16px;height:16px;flex:none;margin-top:2px}
 @media(max-width:900px){.grid{grid-template-columns:1fr;gap:14px}.card{min-height:0}.hero{padding:36px 16px 104px}.top{margin-bottom:36px}.grid{padding:0 16px}.date{display:none}}
@@ -50,7 +51,7 @@ h1{font-size:clamp(28px,4.4vw,42px);line-height:1.2;font-weight:700;letter-spaci
   </div>
   <p class="eyebrow">Safety · Health · Environment</p>
   <h1>SHE 통합 대시보드</h1>
-  <p class="lead">위험성평가부터 소방시설, 법규 준수까지 한 곳에서 관리합니다.<br>사용할 대시보드를 선택하세요.</p>
+  <p class="lead">위험성평가부터 소방시설, 법규 준수, 설비 안전검사까지 한 곳에서 관리합니다.<br>사용할 대시보드를 선택하세요.</p>
 </div></header>
 
 <main class="grid">
@@ -76,6 +77,14 @@ h1{font-size:clamp(28px,4.4vw,42px);line-height:1.2;font-weight:700;letter-spaci
     <h2>ISO 45001 법규</h2>
     <p>안전보건 법적 요구사항과 팀별 의무를 정리하고, 준수평가와 법정 주기를 관리합니다.</p>
     <div class="tags"><span>법규 의무</span><span>준수평가</span><span>법정 주기</span></div>
+    <div class="go">들어가기<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+  </a>
+  <a class="card eq" href="eq.html">
+    <span class="no">04</span>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.9 1.9M17.5 17.5l1.9 1.9M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.9-1.9M17.5 6.5l1.9-1.9"/></svg></div>
+    <h2>설비 안전관리</h2>
+    <p>안전검사·안전인증·자율안전확인 대상 설비의 검사 기한과 증명서를 한곳에서 관리합니다.</p>
+    <div class="tags"><span>안전검사 D-day</span><span>증명서 첨부</span><span>검사 이력</span></div>
     <div class="go">들어가기<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
   </a>
 </main>
