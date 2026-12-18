@@ -17711,8 +17711,46 @@ function evNew() {
   EV.mode = 'here'; evPanel(); toast('도면에서 안내도를 붙일 위치(현재위치)를 누르세요', 3000);
 }
 function evExitIcon(e, on, main) { return L.divIcon({ className: 'evx' + (on ? ' on' : '') + (main ? ' main' : ''), html: `<span>${e.no}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }); }
+/* ---------- 직각 맞춤 (안내도 방향 기준 가로·세로) ---------- */
+EV.ortho = true;
+function evRotD(dx, dy, deg) { const r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [dx * c - dy * s, dx * s + dy * c]; }
+function evSnapPt(last, q, face) {
+  if (!EV.ortho || !last) return [q[0], q[1]];
+  const f = +face || 0; let [u, v] = evRotD(q[0] - last[0], q[1] - last[1], -f);
+  if (Math.abs(u) >= Math.abs(v)) v = 0; else u = 0;
+  let out = evRotD(u, v, f); out = [last[0] + out[0], last[1] + out[1]];
+  // 이미 찍은 점·비상구와 줄 맞추기 (가까우면 같은 선 위로)
+  const tol = 14, refs = (EV.drawPts || []).slice(0, -1).concat(Object.values(evExits()).filter((e) => e.a === EV.ed.a).map((e) => [e.x, e.y]));
+  const free = u === 0 ? 1 : 0; // 움직인 축
+  const ro = evRotD(out[0], out[1], -f); let best = null;
+  refs.forEach((r) => { const rr = evRotD(r[0], r[1], -f); const d = Math.abs(rr[free] - ro[free]); if (d < tol && (!best || d < best.d)) best = { d, val: rr[free] }; });
+  if (best) { ro[free] = best.val; out = evRotD(ro[0], ro[1], f); }
+  return [Math.round(out[0]), Math.round(out[1])];
+}
+// 마지막 점에서 목표점까지 직각으로 꺾어 붙이기 (긴 쪽 먼저)
+function evElbow(last, q, face) {
+  const f = +face || 0; const [u, v] = evRotD(q[0] - last[0], q[1] - last[1], -f);
+  if (!EV.ortho || Math.abs(u) < 3 || Math.abs(v) < 3) return [[Math.round(q[0]), Math.round(q[1])]];
+  const c = Math.abs(u) >= Math.abs(v) ? evRotD(u, 0, f) : evRotD(0, v, f);
+  return [[Math.round(last[0] + c[0]), Math.round(last[1] + c[1])], [Math.round(q[0]), Math.round(q[1])]];
+}
+function evOrthoRoute(pts, face) {
+  if (pts.length < 2) return pts; const end = pts[pts.length - 1]; pts = evSimplify(pts, 45); const out = [pts[0]];
+  for (let i = 1; i < pts.length; i++) evElbow(out[out.length - 1], pts[i], face).forEach((q) => out.push(q));
+  // 짧은 지그재그(계단 모양) 없애기: 같은 방향 선분 사이의 짧은 꺾임은 한 줄로 합침
+  let r = out.filter((q, i) => !i || Math.hypot(q[0] - out[i - 1][0], q[1] - out[i - 1][1]) > 1);
+  for (let k = 0; k < 4; k++) { let ch = false; for (let i = 1; i + 2 < r.length; i++) { const a = r[i], b2 = r[i + 1]; if (Math.hypot(b2[0] - a[0], b2[1] - a[1]) < 50 && i + 2 < r.length - 0) { const prev = r[i - 1]; const horiz = Math.abs(a[1] - prev[1]) < 2; const nx = r[i + 2]; if (horiz) { r[i + 1] = [b2[0], a[1]]; if (Math.abs(nx[0] - b2[0]) < 2 || i + 2 === r.length - 1) {} } else { r[i + 1] = [a[0], b2[1]]; } r.splice(i, 1); ch = true; break; } } if (!ch) break; r = evOrthoFix(r); }
+  r[r.length - 1] = [Math.round(end[0]), Math.round(end[1])]; return evOrthoFix(r);
+}
+function evOrthoFix(r) { const o = [r[0]]; for (let i = 1; i < r.length; i++) { const l = o[o.length - 1], q = r[i]; if (Math.abs(l[0] - q[0]) > 1 && Math.abs(l[1] - q[1]) > 1) o.push([q[0], l[1]]); o.push(q); } const c = [o[0]]; for (let i = 1; i < o.length; i++) { const l = c[c.length - 1], q = o[i]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) < 1) continue; if (c.length >= 2) { const pp = c[c.length - 2]; if ((Math.abs(pp[0] - l[0]) < 1 && Math.abs(l[0] - q[0]) < 1) || (Math.abs(pp[1] - l[1]) < 1 && Math.abs(l[1] - q[1]) < 1)) { c[c.length - 1] = q; continue; } } c.push(q); } return c; }
+function evGhost(e) {
+  if (EV.ghost) { EV.layer && EV.layer.removeLayer(EV.ghost); EV.ghost = null; }
+  if (!EV.ed || EV.mode !== 'draw' || !EV.drawPts || !EV.drawPts.length || S.area !== EV.ed.a) return;
+  const A = AMAP[EV.ed.a], p = unpt(A, e.latlng), last = EV.drawPts[EV.drawPts.length - 1], q = evSnapPt(last, [p.x, p.y], EV.ed.face);
+  EV.ghost = L.polyline([pt(A, last[0], last[1]), pt(A, q[0], q[1])], { color: '#f59e0b', weight: 4, opacity: 0.6, interactive: false }).addTo(EV.layer);
+}
 function evDraw() {
-  const E = EV.ed; if (!E || !EV.layer) return; EV.layer.clearLayers(); const A = AMAP[E.a]; if (S.area !== E.a) return;
+  const E = EV.ed; if (!E || !EV.layer) return; EV.layer.clearLayers(); EV.ghost = null; const A = AMAP[E.a]; if (S.area !== E.a) return;
   const ex = evExits(); const sel = String(E.ex || '').split(',').filter(Boolean);
   // 경로
   String(E.routes || '').split('|').filter(Boolean).forEach((r, i) => { const p = evPts(r).map((q) => pt(A, q[0], q[1])); L.polyline(p, { color: '#fff', weight: i ? 8 : 11, opacity: 0.9, interactive: false }).addTo(EV.layer); L.polyline(p, { color: i ? '#3fb06a' : '#0a9a43', weight: i ? 5 : 7, interactive: false }).addTo(EV.layer); });
@@ -17720,7 +17758,7 @@ function evDraw() {
   // 비상구 (최종 비상구 등록부)
   Object.entries(ex).filter(([, e]) => e.a === E.a).forEach(([i, e]) => { const m = L.marker(pt(A, e.x, e.y), { icon: evExitIcon(e, sel.includes(i), E.main === i), zIndexOffset: 500 }).addTo(EV.layer);
     m.bindTooltip(`비상구 ${e.no}${e.name ? ' · ' + esc(e.name) : ''} — 눌러서 ${sel.includes(i) ? '빼기' : '넣기'}`, { direction: 'top', offset: [0, -14] });
-    m.on('click', (ev) => { L.DomEvent.stop(ev); if (EV.mode === 'draw') return; const s2 = new Set(String(E.ex || '').split(',').filter(Boolean)); if (s2.has(i)) { s2.delete(i); if (E.main === i) E.main = ''; } else s2.add(i); E.ex = [...s2].join(','); if (!E.main && s2.size) E.main = [...s2][0]; evPanel(); evDraw(); }); });
+    m.on('click', (ev) => { L.DomEvent.stop(ev); if (EV.mode === 'draw') { const last = EV.drawPts[EV.drawPts.length - 1]; evElbow(last, [e.x, e.y], E.face).forEach((q) => EV.drawPts.push(q)); const s3 = new Set(String(E.ex || '').split(',').filter(Boolean)); s3.add(i); E.ex = [...s3].join(','); if (!E.main) E.main = i; evDraw(); evPanel(); toast('비상구에 붙였습니다 · [선 완성]을 누르세요', 2200); return; } const s2 = new Set(String(E.ex || '').split(',').filter(Boolean)); if (s2.has(i)) { s2.delete(i); if (E.main === i) E.main = ''; } else s2.add(i); E.ex = [...s2].join(','); if (!E.main && s2.size) E.main = [...s2][0]; evPanel(); evDraw(); }); });
   // 현재위치 + 바라보는 방향
   const h = evPts(E.here)[0]; if (!h) return; const r = (+E.face || 0) * Math.PI / 180, Lh = 160;
   const tip = [h[0] + Math.sin(r) * Lh, h[1] - Math.cos(r) * Lh];
@@ -17738,7 +17776,7 @@ function evMapClick(e) {
   const p = unpt(A, e.latlng);
   if (EV.mode === 'here') { E.here = `${Math.round(p.x)},${Math.round(p.y)}`; E.b = evBld(E.a, p.x, p.y) || E.b; EV.mode = null; evAutoFace(E.a, p.x, p.y).then((f) => { E.face = f; evDraw(); evPanel(); }); evDraw(); evPanel(); return true; }
   if (EV.mode === 'exit') { evAddExit(E.a, p.x, p.y); EV.mode = null; return true; }
-  if (EV.mode === 'draw') { (EV.drawPts = EV.drawPts || []).push([p.x, p.y]); evDraw(); evPanel(); return true; }
+  if (EV.mode === 'draw') { EV.drawPts = EV.drawPts || []; EV.drawPts.push(evSnapPt(EV.drawPts[EV.drawPts.length - 1], [p.x, p.y], E.face)); evDraw(); evPanel(); return true; }
   return true;
 }
 function evAddExit(a, x, y) {
@@ -17772,7 +17810,8 @@ function evPanel() {
     <div class="full evp-ex">${sel.map((i) => `<label class="evp-xi ${E.main === i ? 'main' : ''}"><input type="radio" name="evMain" value="${i}" ${E.main === i ? 'checked' : ''}><b>${ex[i].no}</b>${esc(ex[i].name || ex[i].b || '')}<span>${E.main === i ? '가장 가까움' : ''}</span></label>`).join('') || '<span class="evp-hint">도면의 초록 번호를 누르면 이 안내도에 넣습니다</span>'}</div>
     <div class="full evp-row"><span>④ 피난동선 <em>${nR}개</em></span><button class="hbtn" id="evAuto">자동 경로</button></div>
     <div class="full evp-row2"><button class="hbtn ${EV.mode === 'draw' ? 'on' : ''}" id="evDraw">${EV.mode === 'draw' ? `그리는 중 (${(EV.drawPts || []).length}점)` : '직접 그리기'}</button>${EV.mode === 'draw' ? '<button class="hbtn" id="evDrawUndo">한 점 취소</button><button class="hbtn pri" id="evDrawOk">선 완성</button>' : `<button class="hbtn" id="evClr">동선 지우기</button>`}</div>
-    ${EV.mode === 'draw' ? '<p class="full evp-hint">현재위치에서 비상구까지 꺾이는 곳마다 차례로 누르세요. 처음 그린 선이 주 동선이 됩니다.</p>' : ''}
+    <div class="full evp-row2"><button class="hbtn ${EV.ortho ? 'on' : ''}" id="evOrtho">${EV.ortho ? '📐 직각 맞춤 켜짐' : '직각 맞춤 꺼짐'}</button>${E.routes ? '<button class="hbtn" id="evTidy">기존 동선 직각으로 정리</button>' : ''}</div>
+    ${EV.mode === 'draw' ? '<p class="full evp-hint">현재위치에서 꺾이는 곳마다 차례로 누르세요. 직각 맞춤이 켜져 있으면 선이 자동으로 가로·세로 일자로 맞춰집니다. 마지막에 초록 비상구를 누르면 ㄱ자로 꺾어 딱 붙습니다. 처음 그린 선이 주 동선이 됩니다.</p>' : ''}
     <label class="full">표시 여유 <input type="range" id="evPad" min="2" max="40" value="${E.pad || 12}"></label>
   </div>
   <div class="evp-f">${!E.isNew ? '<button class="hbtn danger" id="evDel">삭제</button>' : ''}<span class="sp"></span><button class="hbtn" id="evPrev">미리보기</button><button class="btn sm" id="evOk">저장</button></div>`;
@@ -17789,6 +17828,8 @@ function evPanel() {
   P.querySelectorAll('input[name=evMain]').forEach((r) => r.onchange = () => { E.main = r.value; const rr = String(E.routes || '').split('|').filter(Boolean); evPanel(); evDraw(); });
   $('#evAuto').onclick = evDoAuto;
   $('#evDraw').onclick = () => { if (EV.mode === 'draw') return; EV.mode = 'draw'; const h = evPts(E.here)[0]; EV.drawPts = [h]; evPanel(); };
+  bind('#evOrtho', () => { EV.ortho = !EV.ortho; evPanel(); });
+  bind('#evTidy', () => { const before = E.routes; E.routes = String(E.routes || '').split('|').filter(Boolean).map((r) => evStr(evOrthoRoute(evPts(r), E.face))).join('|'); EV.tidyUndo = before; evDraw(); evPanel(); toast('가로·세로로 정리했습니다. 벽을 지나가는 곳이 없는지 확인하세요', 3200); });
   bind('#evDrawUndo', () => { if (EV.drawPts.length > 1) EV.drawPts.pop(); evDraw(); evPanel(); });
   bind('#evDrawOk', () => { if ((EV.drawPts || []).length >= 2) { const rr = String(E.routes || '').split('|').filter(Boolean); rr.push(evStr(EV.drawPts)); E.routes = rr.join('|'); } EV.mode = null; EV.drawPts = null; evDraw(); evPanel(); });
   bind('#evClr', () => { E.routes = ''; evDraw(); evPanel(); });
@@ -17813,7 +17854,7 @@ $('#evPrintAll').onclick=()=>{const L=evSheets().filter(s=>!EV_FB||s.b===EV_FB);
 $('#evvPrint').onclick=()=>{const sh=EV_CUR?evSheet(EV_CUR):EV.ed;if(sh)evPrint([sh])};
 $('#evvPng').onclick=()=>{const sh=EV_CUR?evSheet(EV_CUR):EV.ed;if(sh)evPNG(sh)};
 $('#evvEdit').onclick=()=>{if(EV_CUR)evEdit(EV_CUR);else closeModal('evvModal')};
-map.on('click',e=>{if(document.body.classList.contains('evediting'))evMapClick(e)});
+map.on('click',e=>{if(document.body.classList.contains('evediting'))evMapClick(e)});map.on('mousemove',e=>{if(document.body.classList.contains('evediting'))evGhost(e)});
 
 /* ---------- Firebase (클라우드 공유 · 설치 없이 실시간) ---------- */
 const FBK='hs_fire_fbcfg', MODEK='hs_fire_mode';
