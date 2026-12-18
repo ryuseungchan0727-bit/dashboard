@@ -1408,6 +1408,51 @@ details.hmore[open] .chev{transform:rotate(-135deg)}
   input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
   .mbox{padding-bottom:env(safe-area-inset-bottom,0px)}
 }
+
+/* 피난안내도 */
+.ev-draft{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff7e6;border:1px solid #f3d39a;color:#7a4a00;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px}
+.ev-draft .btn{margin-left:auto}
+.ev-f{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.ev-f button{height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600}
+.ev-f button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ev-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ev-th{position:relative;aspect-ratio:1190/842;background:#f3f4f6 center/cover no-repeat;cursor:zoom-in;border-bottom:1px solid var(--line)}
+.ev-no{position:absolute;left:8px;top:8px;background:#c8202f;color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:2px 8px}
+.ev-fl{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11.5px;border-radius:8px;padding:2px 7px}
+.ev-b{padding:10px 12px 4px;display:flex;flex-direction:column;gap:3px}.ev-b b{font-size:14px}.ev-b span{font-size:12px;color:var(--ink3)}.ev-b em{font-style:normal;font-weight:800;color:#c8202f}
+.ev-a{display:flex;gap:6px;padding:8px 12px 12px}.ev-a .hbtn{flex:1}
+.ev-mbox{width:min(1240px,calc(100vw - 24px))!important;max-width:none!important}
+.ev-box{background:#e9ebee;border-radius:10px;padding:10px;display:flex;justify-content:center}
+.ev-box svg{width:100%;height:auto;max-height:calc(100vh - 220px);box-shadow:0 4px 18px rgba(0,0,0,.18);background:#fff}
+.ev-load{padding:60px;color:var(--ink3)}
+.evpanel{position:absolute;right:14px;top:14px;bottom:14px;width:330px;z-index:650;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px -14px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden}
+.evpanel.on{display:flex}
+.evp-h{display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:#fafafa}.evp-h b{flex:1;font-size:15px}
+.evp-h .x{border:0;background:#eee;width:30px;height:30px;border-radius:8px}
+.evp-b{flex:1;overflow:auto;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-content:start}
+.evp-b label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--ink2)}
+.evp-b input:not([type=range]):not([type=radio]){width:100%;min-width:0;box-sizing:border-box;height:34px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font-size:13.5px}
+.evp-b .full{grid-column:1/-1}
+.evp-row,.evp-row2{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}.evp-row span{flex:1}.evp-row em{font-style:normal;color:#c8202f;margin-left:4px}
+.evp-row2{flex-wrap:wrap}.evp-row2 .hbtn{flex:1 1 30%;min-width:0;padding:0 6px;font-size:12px}
+.evp-b input[type=range]{width:100%}
+.evp-hint{margin:0;font-size:11.5px;color:var(--ink3);line-height:1.5}
+.evp-ex{display:flex;flex-direction:column;gap:4px}
+.evp-xi{flex-direction:row!important;align-items:center;gap:8px!important;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-weight:500!important}
+.evp-xi b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid #c8202f;color:#c8202f;font-size:12px}
+.evp-xi span{margin-left:auto;font-size:11px;color:#0a8a3c}
+.evp-xi.main{border-color:#0a8a3c;background:#effaf3}
+.evp-f{display:flex;gap:6px;padding:10px 14px;border-top:1px solid var(--line)}.evp-f .sp{flex:1}
+.hbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}.hbtn.danger{color:#c62828}
+.evx{background:none;border:0}.evx span{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#9aa3ad;color:#fff;font-weight:800;font-size:13px;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+.evx.on span{background:#0a8a3c}.evx.main span{background:#0a8a3c;outline:3px solid #f59e0b}
+.evh{background:none;border:0}.evh span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#1f5fd6;color:#fff;font-size:10.5px;font-weight:800;line-height:1.15;text-align:center;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.4);cursor:move}
+.evf{background:none;border:0}.evf span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#1f5fd6;font-size:15px;border:2px solid #1f5fd6;box-shadow:0 1px 6px rgba(0,0,0,.3);cursor:grab}
+body.evediting .leaflet-marker-icon:not(.evx):not(.evh):not(.evf){opacity:.25;pointer-events:none}
+body.evediting .addfac,body.evediting .plantools{display:none!important}
+@media (max-width:900px){.evpanel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:46%}.ev-grid{grid-template-columns:1fr 1fr}.ev-mbox .mf{flex-wrap:wrap}}
+@media (max-width:520px){.ev-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1493,6 +1538,11 @@ details.hmore[open] .chev{transform:rotate(-135deg)}
     </div>
     <div class="sh-body"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
   </section>
+  <section class="sheet" id="evacSheet">
+    <div class="sh-head"><h2>피난안내도</h2><span class="sub" id="evSub"></span><span class="sp"></span>
+      <div class="crew-tools"><button class="hbtn" id="evCfg">설정</button><button class="hbtn" id="evPrintAll">전체 인쇄·PDF</button><button class="btn sm" id="evNewBtn">+ 새 안내도</button></div></div>
+    <div class="sh-body"><div id="evBody"></div></div>
+  </section>
   <section class="sheet" id="crewSheet">
     <div class="sh-head"><h2>자위소방대</h2><span class="sub" id="crewSub"></span><span class="sp"></span>
       <div class="crew-tools"><div class="msearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="crewQ" placeholder="이름·소속·연락처 검색" autocomplete="off"></div>
@@ -1544,6 +1594,18 @@ details.hmore[open] .chev{transform:rotate(-135deg)}
     <p class="ptext" style="margin:6px 0 0">새 담당자를 비워 두면 '미지정'이 됩니다. 소화기 1개만 바꿀 때는 소화기를 눌러 <b>정보 수정</b>에서 담당자를 고치면 됩니다.</p>
     <div class="warnbox" id="owErr"></div></div>
   <div class="mf"><button class="btn ghost" data-mclose>취소</button><button class="btn" id="owOk">변경 저장</button></div></div></div>
+
+<div class="modal" id="evvModal"><div class="mbox ev-mbox">
+  <div class="mh"><div><h3 id="evvTitle">피난안내도</h3><span class="sub">A3 가로 · 붙이는 위치에서 바라보는 방향이 위쪽</span></div><button class="x" data-mclose aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="mb"><div id="evvBox" class="ev-box"></div></div>
+  <div class="mf"><button class="btn ghost" id="evvPrev">◀ 이전</button><button class="btn ghost" id="evvNext">다음 ▶</button><span style="flex:1"></span><button class="btn ghost" id="evvEdit">수정</button><button class="btn ghost" id="evvPng">이미지(PNG)</button><button class="btn" id="evvPrint">인쇄·PDF</button></div></div></div>
+<div class="modal" id="evcModal"><div class="mbox">
+  <div class="mh"><div><h3>피난안내도 설정</h3><span class="sub">모든 안내도에 공통으로 들어가는 내용</span></div><button class="x" data-mclose aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="mb"><label class="fld"><span>사업장 이름 (제목 앞)</span><input id="evcSite"></label>
+    <label class="fld" style="margin-top:10px"><span>소방안전관리자 (정·부 3명)</span><input id="evcMgr" placeholder="정 홍길동 · 부 김철수 · 부 이영희"></label>
+    <p class="ptext" style="margin:8px 0 0">자위소방대 명단에 역할이 '소방안전관리자'인 사람이 있으면 처음엔 자동으로 채워집니다.</p></div>
+  <div class="mf"><button class="btn ghost" data-mclose>취소</button><button class="btn" id="evcOk">저장</button></div></div></div>
+<div class="evpanel" id="evPanel"></div>
 
 <div class="modal" id="rmModal"><div class="mbox">
   <div class="mh"><div><h3>철거 처리</h3><span class="sub"><b class="mono" id="rmTitle"></b> · <span id="rmSub"></span></span></div><button class="x" data-mclose aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -16478,12 +16540,13 @@ function fit(){const a=AMAP[S.area];const pad=innerWidth<900?[16,16]:[40,40];map
 
 /* ---------- sidebar / floors ---------- */
 const NAV_ICONS={home:'<rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.5"/>',
+  evac:'<path d="M14 4h5v16h-5"/><circle cx="8" cy="5.5" r="1.8"/><path d="M8 8.5l-2 5 3 2.5 1 4.5M6 13.5l-2.5 3M8.5 9.5l3 1.5"/>',
   crew:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.9M20.5 19.5a5.5 5.5 0 0 0-3.4-5.1"/>',
   mgmt:'<rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M8 13h8M8 16.5h5"/>',
   ext:'<rect x="8" y="8" width="8" height="13" rx="2.5"/><path d="M10 8V5.5h4V8M14 5.5h3l2 2M12 12v4"/>'};
 function curSheet(){const s=$$('.sheet.on')[0];return s?s.id:null}
 function renderFloors(){
-  const cs=curSheet();const nav=[['home','현황판','homeSheet'],['ext','소화기 점검','extSheet'],['crew','자위소방대','crewSheet'],['mgmt','통합 관리','mgmtSheet']];
+  const cs=curSheet();const nav=[['home','현황판','homeSheet'],['ext','소화기 점검','extSheet'],['crew','자위소방대','crewSheet'],['evac','피난안내도','evacSheet'],['mgmt','통합 관리','mgmtSheet']];
   $('#floors').innerHTML='<div class="fl-nav">'+nav.map(([k,l,id],i)=>`<button class="navb ${cs===id?'on':''} ${i===nav.length-1?'last':''}" data-nav="${k}">${SV(NAV_ICONS[k])}${l}</button>`).join('')+'</div><div class="fl-areas">'+
     AREAS.map(a=>{const fs=FAC.filter(f=>f.a===a.key&&(!S.owner||(f.t==='ext'&&ownerOf(f)===S.owner)));const nn=fs.some(f=>hasNote(f._k));
       return `<button data-a="${a.key}" class="${a.key===S.area&&!cs?'on':''}">${esc(a.label)}<em>${fs.length}</em>${nn?'<span class="nd"></span>':''}</button>`}).join('')+'</div>';
@@ -16601,7 +16664,7 @@ function refreshViews(remote){
   if(!S.pick)renderMarkers();
   if(S.sel&&$('#detail').classList.contains('on')&&$('#dHead'))fillDetail();
   const cs=curSheet();
-  if(cs==='homeSheet')renderHome();if(cs==='notesSheet')renderNoteCards();if(cs==='listSheet')renderTable();if(cs==='crewSheet')renderCrew();if(cs==='mgmtSheet')renderMgmt();if(cs==='extSheet'&&!EXP_PARSE)renderExt();
+  if(cs==='homeSheet')renderHome();if(cs==='notesSheet')renderNoteCards();if(cs==='listSheet')renderTable();if(cs==='crewSheet')renderCrew();if(cs==='evacSheet')renderEvac();if(EV.ed)evDraw();if(cs==='mgmtSheet')renderMgmt();if(cs==='extSheet'&&!EXP_PARSE)renderExt();
 }
 
 /* ---------- 설비 등록 / 이동 (도면 클릭) ---------- */
@@ -17142,13 +17205,13 @@ $('#rsYes').onclick=()=>{const v=$('#rsIn').value.trim();const r=_rsRes;_rsRes=n
 const trashList=()=>Object.entries(ST.trash||{}).map(([id,t])=>Object.assign({_id:id},t)).filter(t=>t&&t.kind).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
 const tAge=t=>Math.floor((Date.now()-new Date(t.at))/864e5);
 function renderTrash(){
-  const all=trashList(),live=all.filter(t=>tAge(t)<TRASH_DAYS),old=all.length-live.length,KL={note:'특이사항',crew:'자위소방대 명단',crewver:'명단 개정 이력',ext:'소화기 점검 결과'};
+  const all=trashList(),live=all.filter(t=>tAge(t)<TRASH_DAYS),old=all.length-live.length,KL={note:'특이사항',crew:'자위소방대 명단',crewver:'명단 개정 이력',ext:'소화기 점검 결과',evac:'피난안내도'};
   $('#mgBody').innerHTML=`<div class="hwrap"><div class="hcard"><div class="hc-h"><h3>삭제 보관함 · ${live.length}건</h3><span class="sub">삭제 후 ${TRASH_DAYS}일 보관 · 관리자만 되살릴 수 있습니다</span></div>
     ${live.length?`<div class="tw"><table class="lt"><thead><tr><th>삭제 일시</th><th>삭제자</th><th>종류</th><th>대상</th><th>사유</th><th>남은 기간</th><th></th></tr></thead><tbody>${live.map(t=>`<tr><td class="mono">${esc(fmt(t.at))}</td><td>${esc(t.by)}</td><td>${esc(KL[t.kind]||t.kind)}</td><td>${esc(t.label||'')}</td><td>${esc(t.reason||'')}</td><td>${TRASH_DAYS-tAge(t)}일</td><td><button class="sbtn" data-trs="${esc(t._id)}">되살리기</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="bigempty"><b>최근 삭제한 기록이 없습니다</b>특이사항·자위소방대 명단·개정 이력을 삭제하면 여기에 30일 동안 보관됩니다.</div>'}
     ${old?`<div class="bk" style="margin-top:12px"><span class="hint">${TRASH_DAYS}일이 지난 보관 기록 ${old}건</span><button class="btn ghost sm" id="trPurge">완전히 비우기</button></div>`:''}</div></div>`;
   $$('[data-trs]').forEach(b=>b.onclick=()=>{const t=trashList().find(x=>x._id===b.dataset.trs);if(!t)return;if(!confirm(`'${t.label}'을(를) 되살리시겠습니까?`))return;
     let op;if(t.kind==='note'){if(!BYK[t.ref.k]){alert('이 특이사항이 달려 있던 설비가 철거되어 되살릴 수 없습니다. 먼저 설비를 복원하세요.');return}op={p:['notes',t.ref.k,t.ref.id],v:t.data}}
-    else if(t.kind==='crew')op={p:['crew',t.ref.k],v:t.data};else if(t.kind==='crewver')op={p:['crewver',t.ref.k],v:t.data};else if(t.kind==='ext')op={p:['ext',t.ref.k],v:t.data};else return;
+    else if(t.kind==='crew')op={p:['crew',t.ref.k],v:t.data};else if(t.kind==='crewver')op={p:['crewver',t.ref.k],v:t.data};else if(t.kind==='ext')op={p:['ext',t.ref.k],v:t.data};else if(t.kind==='evac'){const d=Object.assign({},t.data);delete d.id;delete d.isNew;op={p:['meta','evac','sheets',t.ref],v:d}}else return;
     commit([op,{p:['trash',t._id],v:null},lg('되살리기',t.label,`삭제 사유였던: ${t.reason}`)]);toast('되살렸습니다');renderTrash()});
   const pg=$('#trPurge');if(pg)pg.onclick=()=>{if(!confirm('보관 기간이 지난 기록을 완전히 삭제하시겠습니까? 되살릴 수 없습니다.'))return;const old=trashList().filter(t=>tAge(t)>=TRASH_DAYS);
     old.forEach(t=>{if(t.kind==='note')(t.data.ph||[]).forEach(delPhoto)});commit(old.map(t=>({p:['trash',t._id],v:null})).concat([lg('보관함 비우기',`${old.length}건`,`${TRASH_DAYS}일 경과분`)]));renderTrash()};
@@ -17329,6 +17392,428 @@ $('#owOk').onclick=()=>{const from=$('#owFrom').value,to=$('#owTo').value.trim()
   if(S.owner===from&&!extsOf(from).length)setOwner(to||'');else renderOwners();
   toast(`소화기 ${fs.length}개의 담당자를 ${to||'미지정'}(으)로 바꿨습니다`,2800)};
 const _ro=renderOwners;renderOwners=function(){_ro();const b=$('#ownEditBtn');if(b)b.hidden=!(Auth.me&&Auth.isAdmin())};
+
+window.EVAC_SEED={"exits":{"x001":{"a":"A1F","x":1185,"y":374,"no":1,"b":"생산2동","name":"북측 출입구(서)"},"x002":{"a":"A1F","x":1843,"y":367,"no":2,"b":"생산2동","name":"북측 출입구(동)"},"x003":{"a":"A1F","x":350,"y":1040,"no":3,"b":"생산2동","name":"서측 출입구"},"x004":{"a":"A1F","x":3409,"y":1948,"no":1,"b":"생산1동","name":"북동 출입구"},"x005":{"a":"A1F","x":112,"y":2365,"no":2,"b":"생산1동","name":"서측 출입구"},"x006":{"a":"A1F","x":1643,"y":2870,"no":3,"b":"생산1동","name":"남측 출입구(서)"},"x007":{"a":"A1F","x":2740,"y":2860,"no":4,"b":"생산1동","name":"남측 출입구(중앙)"},"x008":{"a":"A1F","x":3295,"y":2864,"no":5,"b":"생산1동","name":"남측 출입구(동)"},"x009":{"a":"A1F","x":3910,"y":2073,"no":1,"b":"공무동","name":"동측 출입구"},"x010":{"a":"A1F","x":3908,"y":2794,"no":2,"b":"공무동","name":"남동 출입구"},"x011":{"a":"A1F","x":2622,"y":3273,"no":1,"b":"자동화창고","name":"북측 출입구"},"x012":{"a":"A1F","x":1447,"y":3469,"no":2,"b":"자동화창고","name":"서측 출입구"},"x013":{"a":"A1F","x":1441,"y":3931,"no":3,"b":"자동화창고","name":"서측 계단 출입구"},"x014":{"a":"A1F","x":1578,"y":4305,"no":4,"b":"자동화창고","name":"남측 출입구(서)"},"x015":{"a":"A1F","x":2980,"y":4315,"no":5,"b":"자동화창고","name":"남측 출입구(동)"},"x016":{"a":"A1F","x":3494,"y":3338,"no":1,"b":"사무동","name":"서측 출입구(북)"},"x017":{"a":"A1F","x":4962,"y":3219,"no":2,"b":"사무동","name":"북측 출입구(서)"},"x018":{"a":"A1F","x":5292,"y":3219,"no":3,"b":"사무동","name":"북측 출입구(동)"},"x019":{"a":"A1F","x":3501,"y":4224,"no":4,"b":"사무동","name":"서측 출입구(남)"},"x020":{"a":"A1F","x":4976,"y":4334,"no":5,"b":"사무동","name":"남측 주출입구"},"x021":{"a":"A2F","x":307,"y":1229,"no":1,"b":"생산2동","name":"서측 외부 계단"},"x022":{"a":"A2F","x":1626,"y":1270,"no":2,"b":"생산2동","name":"중앙 계단"},"x023":{"a":"A2F","x":3842,"y":1364,"no":3,"b":"생산2동","name":"동측 계단"},"x024":{"a":"A2F","x":3490,"y":2130,"no":4,"b":"생산2동","name":"남측 계단"},"x025":{"a":"A2F","x":4084,"y":2867,"no":1,"b":"생산1동","name":"동측 계단"},"x026":{"a":"A2F","x":2261,"y":3891,"no":2,"b":"생산1동","name":"남서측 계단"},"x027":{"a":"A2F","x":4035,"y":3883,"no":3,"b":"생산1동","name":"남동측 계단"},"x028":{"a":"A2F","x":2097,"y":5468,"no":1,"b":"자동화창고","name":"서측 계단"},"x029":{"a":"A2F","x":4170,"y":5468,"no":2,"b":"자동화창고","name":"동측 계단"},"x030":{"a":"A2F","x":5153,"y":4321,"no":1,"b":"사무동","name":"서측 계단"},"x031":{"a":"A2F","x":6472,"y":4321,"no":2,"b":"사무동","name":"중앙 계단(북)"},"x032":{"a":"A2F","x":7516,"y":5202,"no":3,"b":"사무동","name":"동측 계단"},"x033":{"a":"A2F","x":6472,"y":5775,"no":4,"b":"사무동","name":"중앙 계단(남)"},"x034":{"a":"A15F","x":1322,"y":424,"no":1,"b":"생산1동","name":"계단 2"},"x035":{"a":"A15F","x":2322,"y":476,"no":2,"b":"생산1동","name":"계단 3"},"x036":{"a":"A15F","x":6879,"y":415,"no":3,"b":"생산1동","name":"계단 1"},"x037":{"a":"OFB1","x":4895,"y":2126,"no":1,"b":"사무동","name":"계단"},"x038":{"a":"P1B1","x":6072,"y":1799,"no":1,"b":"생산1동","name":"계단 1"},"x039":{"a":"P1B1","x":7632,"y":2587,"no":2,"b":"생산1동","name":"계단 2"},"x040":{"a":"P2RF","x":3545,"y":3047,"no":1,"b":"생산2동","name":"계단"},"x041":{"a":"CAFE","x":1265,"y":1171,"no":1,"b":"식당","name":"출입구 1"},"x042":{"a":"CAFE","x":1720,"y":5867,"no":2,"b":"식당","name":"출입구 2"},"x043":{"a":"CAFE","x":1735,"y":6839,"no":3,"b":"식당","name":"출입구 3"}},"sheets":{"ev01":{"no":1,"a":"A1F","b":"생산2동","place":"배추세척실 앞","here":"1876,1303","face":0,"ex":"x001,x002,x004","main":"x001","routes":"1876,1303;1996,1152;1820,980;1820,624;1752,556;1248,552;1184,488;1185,374|1876,1303;1996,1152;1820,980;1820,624;1752,556;1332,560;1224,516;1260,452;1764,452;1843,367|1876,1303;1780,1308;1780,1636;2216,1644;2256,1684;2280,1904;2888,1928;3000,1836;3380,1836;3409,1948","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev02":{"no":2,"a":"A1F","b":"생산2동","place":"C-4창고","here":"747,949","face":90,"ex":"x003,x006,x001","main":"x003","routes":"747,949;684,1012;488,1012;456,980;350,1040|747,949;796,1056;884,1128;888,1640;936,1644;1160,1860;1188,2244;1248,2304;1456,2304;1536,2384;1536,2568;1620,2572;1676,2628;1643,2870|747,949;796,1056;884,1128;888,1640;936,1644;1108,1796;1360,1796;1408,1900;1500,1916;2096,1928;2144,1880;2172,1772;2324,1576;2304,1168;2040,1164;1820,980;1820,624;1752,556;1248,552;1184,488;1185,374","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev03":{"no":3,"a":"A1F","b":"생산2동","place":"C-8창고","here":"2359,415","face":180,"ex":"x002,x001,x003","main":"x002","routes":"2359,415;2328,388;1843,367|2359,415;2328,388;1185,374|2359,415;2328,388;1224,388;1136,272;332,272;260,344;260,780;152,836;152,964;204,1016;350,1040","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev04":{"no":4,"a":"A1F","b":"생산2동","place":"생산1동<->2동 연결통로","here":"1085,1650","face":180,"ex":"x003,x006,x001","main":"x003","routes":"1085,1650;1004,1680;888,1640;884,1360;784,1276;780,1164;452,1164;350,1040|1085,1650;1092,1768;1188,1936;1188,2244;1248,2304;1456,2304;1536,2384;1536,2568;1620,2572;1676,2628;1643,2870|1085,1650;1096,1752;1140,1796;1360,1796;1408,1900;2096,1928;2324,1576;2304,1168;2040,1164;1820,980;1820,624;1752,556;1248,552;1184,488;1185,374","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev05":{"no":5,"a":"A1F","b":"생산1동","place":"1층 실험실 앞","here":"2262,1940","face":0,"ex":"x004,x006,x007","main":"x004","routes":"2262,1940;2360,1896;2396,1928;2888,1928;3000,1836;3380,1836;3409,1948|2262,1940;2152,1908;1808,1932;1812,2568;1856,2636;1643,2870|2262,1940;2340,2036;2340,2108;2424,2192;2420,2468;2472,2564;2880,2576;2924,2620;2888,2680;2760,2684;2712,2732;2740,2860","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev06":{"no":6,"a":"A1F","b":"생산1동","place":"수직반송기","here":"815,2304","face":0,"ex":"x006,x003,x007","main":"x006","routes":"815,2304;788,2312;816,2832;1492,2832;1540,2872;1643,2870|815,2304;1040,2304;1084,2260;1052,2200;1052,1948;1144,1860;1040,1824;888,1640;884,1360;784,1276;784,1168;452,1164;350,1040|815,2304;788,2312;816,2832;1492,2832;1532,2868;1640,2872;1712,2944;1996,2944;2000,3008;2068,3076;2332,3076;2460,2944;2656,2944;2740,2860","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev07":{"no":7,"a":"A1F","b":"생산1동","place":"공무동 출입문","here":"3379,2151","face":180,"ex":"x004,x008,x007","main":"x004","routes":"3379,2151;3408,2124;3409,1948|3379,2151;3408,1984;3360,1936;3208,1936;3164,1980;3168,2152;3304,2240;3272,2576;3295,2864|3379,2151;3408,1984;3360,1936;3208,1936;3164,1980;3168,2152;3304,2240;3292,2412;3180,2516;3104,2684;2760,2684;2712,2732;2740,2860","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev08":{"no":8,"a":"A1F","b":"생산1동","place":"절임배추 사무실","here":"2374,2968","face":90,"ex":"x007,x011,x006","main":"x007","routes":"2374,2968;2656,2944;2740,2860|2374,2968;2428,3144;2524,3148;2622,3273|2374,2968;2328,3076;2068,3076;2000,3008;1996,2944;1740,2944;1643,2870","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev09":{"no":9,"a":"A1F","b":"생산1동","place":"속넣기 외포장","here":"1703,2595","face":180,"ex":"x006,x007,x008","main":"x006","routes":"1703,2595;1656,2680;1643,2870|1703,2595;1652,2740;1612,2780;1540,2780;1524,2848;1640,2872;1712,2944;1996,2944;2000,3008;2068,3076;2332,3076;2460,2944;2656,2944;2740,2860|1703,2595;1712,2636;1832,2648;1892,2584;2300,2568;2352,2496;2420,2496;2504,2576;2904,2576;3100,2688;3172,2584;3248,2584;3292,2628;3295,2864","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev10":{"no":10,"a":"A1F","b":"생산1동","place":"생산1동<->2동 연결통로","here":"1190,1861","face":90,"ex":"x006,x003,x004","main":"x006","routes":"1190,1861;1188,2244;1248,2304;1456,2304;1536,2384;1536,2568;1620,2572;1676,2628;1643,2870|1190,1861;936,1644;888,1640;884,1360;784,1276;780,1164;452,1164;350,1040|1190,1861;1340,1832;1408,1900;1712,1928;2360,1896;2396,1928;2888,1928;3000,1836;3380,1836;3409,1948","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev11":{"no":11,"a":"A1F","b":"공무동","place":"공무사무실","here":"3902,2449","face":90,"ex":"x010,x009,x004","main":"x010","routes":"3902,2449;3968,2524;3968,2712;3908,2794|3902,2449;3968,2432;3968,2172;3910,2073|3902,2449;3968,2432;3968,2124;3884,2028;3500,2016;3409,1948","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev12":{"no":12,"a":"A1F","b":"공무동","place":"공무동 화장실 부근","here":"3708,2426","face":0,"ex":"x009,x010,x004","main":"x009","routes":"3708,2426;3680,2340;3728,2292;3884,2288;3910,2073|3708,2426;3760,2488;3900,2472;3968,2524;3968,2712;3908,2794|3708,2426;3764,2488;3968,2436;3968,2124;3880,2024;3500,2016;3409,1948","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev13":{"no":13,"a":"A1F","b":"자동화창고","place":"자동화창고 저온창고 앞","here":"2260,3729","face":180,"ex":"x011,x012,x015","main":"x011","routes":"2260,3729;2264,3612;2516,3612;2600,3532;2622,3273|2260,3729;2256,3612;1584,3620;1447,3469|2260,3729;2232,3812;2244,4136;2420,4304;2780,4240;2876,4336;2980,4315","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev14":{"no":14,"a":"A1F","b":"자동화창고","place":"근로자 휴게실","here":"1473,3741","face":180,"ex":"x013,x012,x014","main":"x013","routes":"1473,3741;1444,3768;1441,3931|1473,3741;1376,3700;1376,3556;1447,3469|1473,3741;1444,3768;1456,4036;1578,4305","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev15":{"no":15,"a":"A1F","b":"자동화창고","place":"승강기 옆","here":"2976,3923","face":270,"ex":"x015,x011,x014","main":"x015","routes":"2976,3923;2944,3852;2848,3852;2800,3912;2800,4000;2824,4176;2980,4315|2976,3923;2940,3848;2836,3848;2796,3808;2812,3604;2704,3456;2704,3360;2622,3273|2976,3923;2944,3852;2848,3852;2800,3912;2808,4012;2612,4208;2516,4180;2328,4284;2188,4308;2092,4268;1840,4304;1800,4264;1764,4296;1578,4305","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev16":{"no":16,"a":"A1F","b":"자동화창고","place":"1번도크 옆","here":"1896,4194","face":180,"ex":"x014,x013,x012","main":"x014","routes":"1896,4194;1744,4296;1578,4305|1896,4194;1768,4240;1556,4000;1441,3931|1896,4194;1768,4240;1604,4072;1632,3644;1447,3469","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev17":{"no":17,"a":"A1F","b":"사무동","place":"(구)계절","here":"4728,3244","face":0,"ex":"x017","main":"x017","routes":"4728,3244;4962,3219","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev18":{"no":18,"a":"A1F","b":"사무동","place":"E-1창고 (1)","here":"3612,3796","face":0,"ex":"x016,x019,x020","main":"x016","routes":"3612,3796;3504,3716;3494,3338|3612,3796;3504,3828;3504,4012;3688,4016;3732,4072;3688,4116;3508,4116;3501,4224|3612,3796;3640,3824;4264,3824;4268,3888;4320,3940;4488,3960;4544,4016;4544,4072;4628,4156;4632,4300;4688,4300;4748,4212;4876,4212;4976,4334","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev19":{"no":19,"a":"A1F","b":"사무동","place":"사무실","here":"5319,3932","face":0,"ex":"x017,x018","main":"x017","routes":"5319,3932;5344,3852;5168,3720;4988,3716;4952,3680;4962,3219|5319,3932;5344,3852;5168,3720;4988,3716;4952,3680;4956,3272;4992,3236;5292,3219","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev20":{"no":20,"a":"A1F","b":"사무동","place":"E-1창고 (2)","here":"4313,3921","face":0,"ex":"x019,x020,x016","main":"x019","routes":"4313,3921;4260,4020;3848,4020;3728,4116;3508,4116;3501,4224|4313,3921;4364,3960;4488,3960;4544,4016;4544,4072;4628,4156;4632,4300;4688,4300;4748,4212;4876,4212;4976,4334|4313,3921;4264,3824;3632,3824;3504,3716;3494,3338","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev21":{"no":21,"a":"A1F","b":"사무동","place":"실연","here":"5367,3396","face":270,"ex":"x018,x017","main":"x018","routes":"5367,3396;5380,3332;5292,3219|5367,3396;5364,3352;5260,3360;5208,3308;5048,3308;4962,3219","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev22":{"no":22,"a":"A15F","b":"생산1동","place":"1.5층 작업장","here":"3619,1513","face":180,"ex":"x036,x035,x034","main":"x036","routes":"3619,1513;3624,1328;4552,1328;4620,1260;4624,676;5476,676;5564,732;5664,564;6672,580;6879,415|3619,1513;3624,1328;4552,1328;4620,1260;4624,676;5476,676;5560,728;5568,640;5496,564;2436,576;2376,564;2322,476|3619,1513;3624,1328;4552,1328;4620,1260;4624,676;5476,676;5560,728;5568,640;5496,564;1516,572;1322,424","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev23":{"no":23,"a":"P1B1","b":"생산1동","place":"지하층","here":"6852,2193","face":90,"ex":"x038,x039","main":"x038","routes":"","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev24":{"no":24,"a":"OFB1","b":"사무동","place":"지하층","here":"4895,2126","face":180,"ex":"x037","main":"x037","routes":"4895,2126;4895,2126","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev25":{"no":25,"a":"A2F","b":"생산2동","place":"수포장","here":"2567,1415","face":180,"ex":"x023","main":"x023","routes":"2567,1415;2572,1308;3188,1308;3244,1376;3842,1364","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev26":{"no":26,"a":"A2F","b":"생산2동","place":"수포장 외포장실","here":"746,678","face":180,"ex":"x022,x024,x023","main":"x022","routes":"746,678;1032,680;1104,832;1492,832;1480,1000;1626,1270|746,678;488,684;488,1644;1636,1644;1656,1728;1624,1760;1464,1764;1464,2144;1576,2196;1580,2468;1648,2536;2028,2536;2076,2640;2148,2596;2152,2536;2388,2536;2392,3132;2456,3196;2636,3164;3224,3164;3268,3120;3204,3060;3216,2292;3288,2148;3490,2130|746,678;488,684;488,1644;1636,1644;1656,1728;1624,1760;1464,1764;1464,2144;1576,2196;1580,2468;1648,2536;2028,2536;2076,2640;2148,2596;2152,2536;2388,2536;2392,3132;2456,3196;2636,3164;3224,3164;3268,3120;3204,3060;3240,2196;3324,2144;3324,2092;3388,2028;3600,2028;3720,2208;3860,2200;3842,1364","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev27":{"no":27,"a":"A2F","b":"생산2동","place":"수포장 복도","here":"4085,2509","face":0,"ex":"x024,x023,x025","main":"x024","routes":"4085,2509;3948,2532;3900,2484;3900,2252;3856,2208;3720,2208;3672,2152;3490,2130|4085,2509;3948,2532;3900,2484;3900,2224;3844,2032;3842,1364|4085,2509;3948,2532;3900,2484;3900,2252;3856,2208;3720,2208;3604,2028;3388,2028;3324,2092;3324,2144;3240,2196;3208,3064;3264,3064;3348,3148;3468,3148;3524,3092;3532,2524;3768,2536;3772,2588;3880,2656;3880,2848;3928,2896;4084,2867","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev28":{"no":28,"a":"A2F","b":"생산2동","place":"(구)기계포장실","here":"1606,2421","face":90,"ex":"x022,x024,x023","main":"x022","routes":"1606,2421;1576,2196;1464,2144;1464,1764;1624,1760;1660,1724;1628,1552;1524,1548;1476,1500;1476,1308;1626,1270|1606,2421;1608,2488;1656,2536;2028,2536;2076,2640;2148,2596;2152,2536;2388,2536;2392,3132;2456,3196;2636,3164;3224,3164;3268,3120;3204,3060;3240,2196;3288,2148;3490,2130|1606,2421;1608,2488;1656,2536;2028,2536;2076,2640;2148,2596;2152,2536;2388,2536;2392,3132;2456,3196;2636,3164;3224,3164;3268,3120;3204,3060;3240,2196;3324,2144;3324,2092;3388,2028;3604,2028;3720,2208;3860,2200;3842,1364","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev29":{"no":29,"a":"A2F","b":"생산1동","place":"K2 날인","here":"3025,3668","face":270,"ex":"x025,x027,x024","main":"x025","routes":"3025,3668;3416,3648;3472,3708;3760,3708;3764,3380;3812,3332;3980,3308;3980,3024;4084,2867|3025,3668;2520,3632;2492,3784;2584,3912;2732,3900;2832,3828;3804,3808;3872,3768;3936,3768;4035,3883|3025,3668;3416,3648;3484,3696;3524,3656;3524,3380;3460,3312;3460,3168;3364,3164;3264,3064;3204,3060;3240,2196;3288,2148;3490,2130","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev30":{"no":30,"a":"A2F","b":"생산1동","place":"통로","here":"5018,3884","face":0,"ex":"x030,x027,x025","main":"x030","routes":"5018,3884;5052,4220;5153,4321|5018,3884;4280,3900;4176,3796;4124,3796;4035,3883|5018,3884;4284,3900;4152,3768;3868,3768;3804,3808;2832,3828;2732,3900;2644,3908;2540,3864;2492,3784;2520,3628;2904,3648;3016,3724;3760,3708;3764,3380;3812,3332;3980,3308;3980,3024;4084,2867","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev31":{"no":31,"a":"A2F","b":"생산1동","place":"포자재창고","here":"4086,3237","face":180,"ex":"x025,x027","main":"x025","routes":"","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev32":{"no":32,"a":"A2F","b":"생산1동","place":"B-2창고 앞","here":"2051,3104","face":180,"ex":"x022,x024,x027","main":"x022","routes":"2051,3104;2040,2696;2068,2664;2032,2628;2032,2540;1648,2536;1580,2468;1576,2196;1464,2144;1464,1764;1624,1760;1660,1724;1628,1552;1524,1548;1476,1500;1476,1308;1626,1270|2051,3104;2040,2716;2148,2608;2152,2536;2388,2536;2392,3132;2456,3196;2636,3164;3224,3164;3268,3120;3204,3060;3240,2196;3288,2148;3490,2130|2051,3104;2040,2716;2148,2608;2152,2536;2388,2536;2392,3156;2440,3204;2412,3336;2480,3404;2484,3776;2584,3912;2732,3900;2832,3828;3804,3808;3872,3768;3936,3768;4035,3883","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev33":{"no":33,"a":"A2F","b":"자동화창고","place":"RTV 출고 앞","here":"2787,5723","face":270,"ex":"x028,x029,x026","main":"x028","routes":"2787,5723;2736,5644;2736,5484;2704,5456;2316,5456;2272,5428;2268,5528;2220,5576;2160,5576;2097,5468|2787,5723;2740,5644;2760,5456;3976,5456;4028,5564;4100,5564;4170,5468|2787,5723;2736,5644;2736,5484;2704,5456;2404,5456;2268,5304;2264,4796;2112,4604;2040,4592;2040,4128;1996,3948;2092,3808;2168,3808;2261,3891","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev34":{"no":34,"a":"A2F","b":"자동화창고","place":"자동화창고 저온창고 조작판넬 앞","here":"2061,4410","face":270,"ex":"x026,x028,x029","main":"x026","routes":"2061,4410;1996,3948;2092,3808;2168,3808;2261,3891|2061,4410;2040,4592;2112,4604;2180,4672;2180,4724;2268,4832;2260,5536;2160,5576;2097,5468|2061,4410;2040,4592;2112,4604;2264,4796;2268,5304;2296,5332;2384,5304;2432,5352;4064,5352;4170,5468","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev35":{"no":35,"a":"A2F","b":"사무동","place":"남자탈의실","here":"6380,4511","face":270,"ex":"x031,x033,x030","main":"x031","routes":"6380,4511;6472,4321|6380,4511;6388,5576;6472,5775|6380,4511;6396,4396;6336,4324;5153,4321","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev36":{"no":36,"a":"A2F","b":"사무동","place":"탕비실 앞","here":"6489,5567","face":0,"ex":"x033,x031,x030","main":"x033","routes":"6489,5567;6472,5775|6489,5567;6404,5560;6388,5512;6388,4516;6472,4321|6489,5567;6392,5548;6396,4400;6336,4324;5153,4321","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev37":{"no":37,"a":"A2F","b":"사무동","place":"사무동 ↔ 생산1동 연결통로 (1)","here":"5491,4358","face":180,"ex":"x030,x031,x033","main":"x030","routes":"5491,4358;5153,4321|5491,4358;5532,4320;6472,4321|5491,4358;5520,4332;6344,4332;6388,4376;6384,5516;6472,5775","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev38":{"no":38,"a":"A2F","b":"사무동","place":"사무동 ↔ 생산1동 연결통로 (2)","here":"5951,4371","face":180,"ex":"x031,x030,x033","main":"x031","routes":"5951,4371;5992,4332;6472,4321|5951,4371;5912,4332;5153,4321|5951,4371;5992,4332;6344,4332;6388,4376;6384,5516;6472,5775","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev39":{"no":39,"a":"P2RF","b":"생산2동","place":"옥상 펌프실","here":"3507,3244","face":0,"ex":"x040","main":"x040","routes":"","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"},"ev40":{"no":40,"a":"CAFE","b":"식당","place":"식당 홀","here":"1716,5837","face":180,"ex":"x042,x041","main":"x042","routes":"1716,5837;1720,5867|1716,5837;1740,5860;1856,5772;1808,5724;1804,5392;1808,5312;1888,5240;1888,4940;1576,4924;1516,4864;1504,4680;1564,4580;1564,4476;1516,4428;1504,4220;1564,4060;1520,4016;1380,4004;1304,3912;1304,3760;1368,3660;1368,3556;1304,3452;1304,3300;1368,3200;1368,3096;1304,2992;1304,2840;1372,2736;1372,2636;1304,2532;1304,2380;1368,2280;1368,2172;1304,2072;1304,1916;1368,1816;1368,1332;1265,1171","pad":12,"at":"2026-12-18T00:00:00.000Z","by":"초안"}}};
+/* ==================== 피난안내도 (제작·수정·출력) ==================== */
+const EV_SEED = window.EVAC_SEED || { exits: {}, sheets: {} };
+const EVD = { mask: {}, cv: {} };
+const EV = { ed: null, layer: null, mode: null };
+function evRoot() { const m = ST.meta && ST.meta.evac; return m && m.sheets && Object.keys(m.sheets).length ? m : null; }
+function evData() { const r = evRoot(); return r || EV_SEED; }
+const evSaved = () => !!evRoot();
+function evCfg() { const c = (ST.meta && ST.meta.evac && ST.meta.evac.cfg) || {}; return { site: c.site || '횡성종가공장', mgr: c.mgr || evMgrDefault() }; }
+function evMgrDefault() {
+  try { const L = (typeof cvCur === 'function' ? cvCur() : CREW) || [];
+    const ms = L.filter((c) => /소방안전관리/.test(c.role || '')).sort((u, v) => /(보조|부)/.test(u.role) - /(보조|부)/.test(v.role)).slice(0, 3).map((c) => (/(보조|부)/.test(c.role) ? '부 ' : '정 ') + c.nm);
+    if (ms.length === 3) return ms.join(' · ');
+  } catch (e) {}
+  return '정 ○○○ · 부 ○○○ · 부 ○○○';
+}
+const evPts = (s) => String(s || '').split(';').filter(Boolean).map((p) => p.split(',').map(Number));
+const evStr = (a) => a.map((p) => Math.round(p[0]) + ',' + Math.round(p[1])).join(';');
+function evSheets() { const d = evData(); return Object.entries(d.sheets || {}).map(([id, v]) => Object.assign({ id }, v)).sort((a, b) => (a.no || 0) - (b.no || 0)); }
+function evExits() { return evData().exits || {}; }
+function evSheet(id) { const v = (evData().sheets || {})[id]; return v ? Object.assign({ id }, v) : null; }
+function evBld(a, x, y) { try { const z = detectZone(a, x, y); if (z) { const w = String(z).split(' ')[0]; if (w === '공장') return '공장 외곽'; return w; } } catch (e) {} return ''; }
+function evFloorLabel(a) { const L = { A1F: '1F', A2F: '2F', A15F: '1.5F', OFB1: 'B1', P1B1: 'B1', P2RF: 'RF', WHRF: 'RF', CAFE: '1F' }; return L[a] || AMAP[a].label; }
+
+/* ---------- 벽 지도 (자동 경로·방향 계산용) ---------- */
+const EV_SC = 0.25;
+async function evMask(a) {
+  if (EVD.mask[a]) return EVD.mask[a];
+  const cv = await planCanvas(a, EV_SC); const w = cv.width, h = cv.height;
+  const d = cv.getContext('2d').getImageData(0, 0, w, h).data;
+  const wall = new Uint8Array(w * h);
+  for (let i = 0, j = 0; i < w * h; i++, j += 4) { const v = d[j] * 0.3 + d[j + 1] * 0.59 + d[j + 2] * 0.11; if (v < 150) wall[i] = 1; }
+  // 바깥 영역: 테두리에서 빈 칸으로 번지기 (문 열기 전)
+  const out = new Uint8Array(w * h); const q = new Int32Array(w * h); let qh = 0, qt = 0;
+  const push = (i) => { if (!wall[i] && !out[i]) { out[i] = 1; q[qt++] = i; } };
+  for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); } for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+  while (qh < qt) { const i = q[qh++], x = i % w, y = (i / w) | 0; if (x > 0) push(i - 1); if (x < w - 1) push(i + 1); if (y > 0) push(i - w); if (y < h - 1) push(i + w); }
+  // 문 열기: 피난유도등·방화셔터 위치는 통로로 간주
+  const free = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) free[i] = wall[i] ? 0 : 1;
+  const carve = (px, py, r) => { for (let yy = Math.max(0, py - r); yy <= Math.min(h - 1, py + r); yy++) for (let xx = Math.max(0, px - r); xx <= Math.min(w - 1, px + r); xx++) if ((xx - px) ** 2 + (yy - py) ** 2 <= r * r) free[yy * w + xx] = 1; };
+  const doors = [];
+  FAC.filter((f) => f.a === a && (f.t === 'exit' || f.t === 'shutter')).forEach((f) => { const px = Math.round(f.x * EV_SC), py = Math.round(f.y * EV_SC); carve(px, py, f.t === 'shutter' ? 12 : 9); doors.push(f); });
+  Object.values(evExits()).filter((e) => e.a === a).forEach((e) => carve(Math.round(e.x * EV_SC), Math.round(e.y * EV_SC), 10));
+  // 벽과의 거리(통로 가운데로 걷도록)
+  const dist = new Uint8Array(w * h); qh = 0; qt = 0; const seen = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) if (!free[i]) { seen[i] = 1; q[qt++] = i; }
+  while (qh < qt) { const i = q[qh++], x = i % w, y = (i / w) | 0, dv = dist[i]; if (dv >= 12) continue;
+    for (const n of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, y > 0 ? i - w : -1, y < h - 1 ? i + w : -1]) if (n >= 0 && !seen[n]) { seen[n] = 1; dist[n] = dv + 1; q[qt++] = n; } }
+  return (EVD.mask[a] = { w, h, free, out, dist, doors });
+}
+/* 바깥과 맞닿은 피난유도등 = 최종 비상구 후보 */
+async function evOuterDoors(a) {
+  const M = await evMask(a), R = 11;
+  return FAC.filter((f) => f.a === a && f.t === 'exit').filter((f) => { const px = Math.round(f.x * EV_SC), py = Math.round(f.y * EV_SC);
+    for (let yy = py - R; yy <= py + R; yy++) for (let xx = px - R; xx <= px + R; xx++) { if (xx < 0 || yy < 0 || xx >= M.w || yy >= M.h) return true; if (M.out[yy * M.w + xx]) return true; } return false; });
+}
+/* A* 경로 (평면 좌표로 반환) */
+async function evRoute(a, from, to) {
+  const M = await evMask(a), w = M.w, h = M.h, S0 = EV_SC;
+  const snap = (p) => { let px = Math.round(p[0] * S0), py = Math.round(p[1] * S0); px = Math.max(0, Math.min(w - 1, px)); py = Math.max(0, Math.min(h - 1, py));
+    if (M.free[py * w + px]) return py * w + px; for (let r = 1; r < 25; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) { const x = px + dx, y = py + dy; if (x >= 0 && y >= 0 && x < w && y < h && M.free[y * w + x]) return y * w + x; } return -1; };
+  const s = snap(from); if (s < 0) return null; const tx = Math.max(0, Math.min(w - 1, Math.round(to[0] * S0))), ty = Math.max(0, Math.min(h - 1, Math.round(to[1] * S0))); const GR2 = 26 * 26; let t = -1; const g = new Float32Array(w * h).fill(Infinity); const par = new Int32Array(w * h).fill(-1); const closed = new Uint8Array(w * h);
+  const heap = [], hp = (f, i) => { heap.push([f, i]); let k = heap.length - 1; while (k) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; } };
+  const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let k = 0; for (;;) { const l = 2 * k + 1, r = l + 1; let m = k; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return top; };
+  const H = (i) => { const x = i % w, y = (i / w) | 0; const dx = Math.abs(x - tx), dy = Math.abs(y - ty); return Math.max(dx, dy) + 0.414 * Math.min(dx, dy); };
+  g[s] = 0; hp(H(s), s); const D = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [-1, -1, 1.414]];
+  let it = 0;
+  while (heap.length) { const [, i] = pop(); if (closed[i]) continue; closed[i] = 1; { const ix = i % w, iy = (i / w) | 0; if ((ix - tx) ** 2 + (iy - ty) ** 2 <= GR2) { t = i; break; } } if (++it > 2.5e6) return null;
+    const x = i % w, y = (i / w) | 0;
+    for (const [dx, dy, c] of D) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue; const n = ny * w + nx; if (!M.free[n] || closed[n]) continue;
+      const pen = 1 + 3 / (1 + M.dist[n]); const ng = g[i] + c * pen; if (ng < g[n]) { g[n] = ng; par[n] = i; hp(ng + H(n), n); } } }
+  if (t < 0) return null;
+  const path = []; for (let i = t; i >= 0; i = par[i]) { path.push([(i % w) / S0, ((i / w) | 0) / S0]); if (i === s) break; }
+  path.reverse(); path[0] = from.slice(); path.push(to.slice());
+  return evSimplify(path, 6 / S0);
+}
+function evSimplify(pts, eps) {
+  if (pts.length < 3) return pts;
+  const d2 = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy; if (!L) return (p[0] - a[0]) ** 2 + (p[1] - a[1]) ** 2; let t = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L; t = Math.max(0, Math.min(1, t)); return (p[0] - a[0] - t * dx) ** 2 + (p[1] - a[1] - t * dy) ** 2; };
+  let md = 0, mi = 0; for (let i = 1; i < pts.length - 1; i++) { const d = d2(pts[i], pts[0], pts[pts.length - 1]); if (d > md) { md = d; mi = i; } }
+  if (md > eps * eps) return evSimplify(pts.slice(0, mi + 1), eps).slice(0, -1).concat(evSimplify(pts.slice(mi), eps));
+  return [pts[0], pts[pts.length - 1]];
+}
+const evLen = (p) => { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); return L; };
+/* 가장 가까운 벽 방향 = 안내도를 보는 사람이 바라보는 방향 */
+async function evAutoFace(a, x, y) {
+  const M = await evMask(a), px = x * EV_SC, py = y * EV_SC; let best = 0, bd = 1e9;
+  for (let k = 0; k < 72; k++) { const ang = k * 5 * Math.PI / 180, dx = Math.sin(ang), dy = -Math.cos(ang);
+    for (let r = 1; r < 120; r++) { const xx = Math.round(px + dx * r), yy = Math.round(py + dy * r); if (xx < 0 || yy < 0 || xx >= M.w || yy >= M.h) break; if (!M.free[yy * M.w + xx]) { if (r < bd) { bd = r; best = k * 5; } break; } } }
+  return Math.round(best / 90) * 90 % 360;
+}
+async function evAutoRoutes(sh) {
+  const a = sh.a, here = evPts(sh.here)[0]; const ex = evExits(); const ids = String(sh.ex || '').split(',').filter((i) => ex[i] && ex[i].a === a);
+  const res = []; for (const id of ids) { const r = await evRoute(a, here, [ex[id].x, ex[id].y]); if (r) res.push({ id, p: r, L: evLen(r) }); }
+  res.sort((p, q) => p.L - q.L);
+  return res;
+}
+
+/* ---------- 안내도 그리기 (A3 가로 SVG) ---------- */
+const EV_W = 1190, EV_H = 842, MB = { x: 388, y: 100, w: 782, h: 418 };
+const EVT = {
+  title: ['피난안내도', 'EVACUATION DIAGRAM', 'SƠ ĐỒ THOÁT HIỂM'],
+  fire: ['화재 시 피난요령', 'HOW TO EVACUATE IN CASE OF FIRE', 'CÁCH THOÁT HIỂM KHI CÓ CHÁY'],
+  steps: [['"불이야!" 하고 크게 외친다.', 'Shout "Fire!" loudly.', 'Hô to "Cháy!"'],
+    ['발신기(비상벨)를 누른다.', 'Press the fire alarm button.', 'Nhấn nút chuông báo cháy.'],
+    ['초록 화살표를 따라 낮은 자세로 이동한다.', 'Follow the green arrows, keep low.', 'Đi theo mũi tên xanh, giữ tư thế thấp.'],
+    ['계단으로 대피한다. 엘리베이터 금지.', 'Use the stairs. Never use elevators.', 'Thoát bằng cầu thang. Không dùng thang máy.']],
+  ext: ['소화기 사용요령', 'HOW TO USE A FIRE EXTINGUISHER', 'CÁCH SỬ DỤNG BÌNH CHỮA CHÁY'],
+  esteps: [['안전핀을 뽑는다.', 'Pull the safety pin.', 'Rút chốt an toàn.'],
+    ['호스를 불 쪽으로 향한다.', 'Aim the nozzle at the base of the fire.', 'Hướng vòi phun vào gốc lửa.'],
+    ['손잡이를 눌러 골고루 쏜다.', 'Squeeze the handle and sweep.', 'Bóp tay cầm và phun đều.']],
+  tips: [['엘리베이터는 절대 사용하지 않는다.', 'Never use the elevator.', 'Tuyệt đối không dùng thang máy.'],
+    ['연기가 있으면 젖은 수건으로 코와 입을 막고 낮은 자세로 이동한다.', 'In smoke, cover nose and mouth with a wet cloth and stay low.', 'Khi có khói, che mũi miệng bằng khăn ướt và cúi thấp.'],
+    ['문 손잡이가 뜨거우면 열지 말고 다른 비상구를 이용한다.', 'If a door handle is hot, do not open it. Use another exit.', 'Nếu tay nắm cửa nóng, không mở, dùng lối thoát khác.'],
+    ['대피 후 관리자에게 인원을 보고하고 다시 들어가지 않는다.', 'After evacuating, report to your supervisor. Do not go back in.', 'Sau khi thoát, báo cho quản lý. Không quay lại bên trong.']],
+};
+const evE = (s) => esc(s);
+function evIcon(kind, x, y, s) {
+  s = s || 1;
+  const T = `translate(${x},${y}) scale(${s})`;
+  if (kind === 'exit') return `<g transform="${T}"><rect x="-17" y="-17" width="34" height="34" rx="4" fill="#0a8a3c"/><rect x="5" y="-11" width="8" height="22" fill="none" stroke="#fff" stroke-width="2"/><circle cx="-4" cy="-9" r="2.6" fill="#fff"/><path d="M-4 -5 L-7 3 M-6 -2 L-1 -1 L2 2 M-7 3 L-11 8 M-7 3 L-3 8 M-6 -2 L-11 -3" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M-1 -1 L3 -6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>`;
+  if (kind === 'here') return `<g transform="${T}"><circle r="22" fill="#1f5fd6" fill-opacity=".18"/><circle r="15" fill="#1f5fd6" stroke="#fff" stroke-width="3"/><circle cy="-5" r="3" fill="#fff"/><path d="M-4 -1 h8 v6 h-2 v6 h-4 v-6 h-2z" fill="#fff"/></g>`;
+  if (kind === 'ext') return `<g transform="${T}"><circle r="9" fill="#d32f2f"/><rect x="-3" y="-5" width="6" height="10" rx="2" fill="#fff"/><path d="M0 -5 v-2 h3" stroke="#fff" stroke-width="1.4" fill="none"/></g>`;
+  if (kind === 'hyd') return `<g transform="${T}"><rect x="-9" y="-9" width="18" height="18" rx="2" fill="#d32f2f"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">H</text></g>`;
+  if (kind === 'alarm') return `<g transform="${T}"><circle r="9" fill="#fff" stroke="#d32f2f" stroke-width="3"/><circle r="3.5" fill="#d32f2f"/></g>`;
+  return '';
+}
+function evNum(n, x, y, main, s) { s = s || 1; return `<g transform="translate(${x},${y}) scale(${s})"><circle r="15" fill="#fff" stroke="#c8202f" stroke-width="${main ? 4 : 2.5}"/><text y="6" text-anchor="middle" font-size="17" font-weight="800" fill="#c8202f">${n}</text></g>`; }
+async function evPlanImg(a, lite) {
+  const k = a + (lite ? ':l' : ''); if (EVD.cv[k]) return EVD.cv[k];
+  return (EVD.cv[k] = await planCanvas(a, lite ? 0.15 : 0.5));
+}
+async function evRender(sh, opt) {
+  opt = opt || {};
+  const a = sh.a, A = AMAP[a], cfg = evCfg(), ex = evExits(); const here = evPts(sh.here)[0]; if (!here) throw new Error('현재위치가 없습니다');
+  const face = +sh.face || 0, rad = face * Math.PI / 180;
+  const exIds = String(sh.ex || '').split(',').filter((i) => ex[i] && ex[i].a === a);
+  const routes = String(sh.routes || '').split('|').filter(Boolean).map(evPts);
+  const mainId = sh.main && ex[sh.main] ? sh.main : exIds[0];
+  // 회전: 바라보는 방향이 위로
+  const rot = (p) => { const dx = p[0] - here[0], dy = p[1] - here[1]; const c = Math.cos(-rad), s = Math.sin(-rad); return [dx * c - dy * s, dx * s + dy * c]; };
+  const pts = [here].concat(exIds.map((i) => [ex[i].x, ex[i].y])); routes.forEach((r) => r.forEach((p) => pts.push(p)));
+  // 현재위치가 속한 건물 구역도 함께 보여 주기
+  try { const zn = detectZone(a, here[0], here[1]); (A.zones || []).filter((z) => z.name === zn).forEach((z) => z.poly.forEach((p) => pts.push(p))); } catch (e) {}
+  const R = pts.map(rot); let x0 = Math.min(...R.map((p) => p[0])), x1 = Math.max(...R.map((p) => p[0])), y0 = Math.min(...R.map((p) => p[1])), y1 = Math.max(...R.map((p) => p[1]));
+  const pad = (+sh.pad || 12) / 100; let bw = x1 - x0, bh = y1 - y0; const minS = 700; if (bw < minS) { x0 -= (minS - bw) / 2; x1 += (minS - bw) / 2; bw = minS; } if (bh < minS * 0.5) { y0 -= (minS * 0.5 - bh) / 2; y1 += (minS * 0.5 - bh) / 2; bh = minS * 0.5; }
+  x0 -= bw * pad; x1 += bw * pad; y0 -= bh * pad; y1 += bh * pad;
+  const FB = { x: MB.x + 26, y: MB.y + 50, w: MB.w - 52, h: MB.h - 74 }; const sc = Math.min(FB.w / (x1 - x0), FB.h / (y1 - y0)); const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const S2 = (p) => { const r = rot(p); return [FB.x + FB.w / 2 + (r[0] - cx) * sc, FB.y + FB.h / 2 + (r[1] - cy) * sc]; };
+  // 도면 이미지(보이는 범위만 잘라서)
+  const cv = await evPlanImg(a, opt.lite), k = cv.width / A.W;
+  const corners = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([u, v]) => { const c = Math.cos(rad), s = Math.sin(rad); return [here[0] + u * c - v * s, here[1] + u * s + v * c]; });
+  let qx0 = Math.max(0, Math.min(...corners.map((p) => p[0]))), qx1 = Math.min(A.W, Math.max(...corners.map((p) => p[0]))), qy0 = Math.max(0, Math.min(...corners.map((p) => p[1]))), qy1 = Math.min(A.H, Math.max(...corners.map((p) => p[1])));
+  const cw = Math.max(1, Math.round((qx1 - qx0) * k)), ch = Math.max(1, Math.round((qy1 - qy0) * k));
+  const cc = document.createElement('canvas'); cc.width = cw; cc.height = ch; const g = cc.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch); g.drawImage(cv, qx0 * k, qy0 * k, cw, ch, 0, 0, cw, ch);
+  // 도면 선을 연한 회색으로
+  const id = g.getImageData(0, 0, cw, ch), dd = id.data; for (let i = 0; i < dd.length; i += 4) { const v = dd[i] * 0.3 + dd[i + 1] * 0.59 + dd[i + 2] * 0.11; const t = 255 - (255 - v) * 0.62; dd[i] = dd[i + 1] = dd[i + 2] = t; } g.putImageData(id, 0, 0);
+  const img = opt.lite ? cc.toDataURL('image/jpeg', 0.6) : cc.toDataURL('image/png');
+  const ox = FB.x + FB.w / 2, oy = FB.y + FB.h / 2;
+  const tf = `translate(${ox},${oy}) scale(${sc}) translate(${-cx},${-cy}) rotate(${-face}) translate(${-here[0]},${-here[1]})`;
+  // 동선
+  const rp = routes.map((r) => r.map(S2));
+  const arrowsOn = (p, main) => { let out = ''; const step = main ? 70 : 90; let acc = step * 0.5;
+    for (let i = 1; i < p.length; i++) { const [ax, ay] = p[i - 1], [bx, by] = p[i]; const L = Math.hypot(bx - ax, by - ay); const ang = Math.atan2(by - ay, bx - ax) * 180 / Math.PI;
+      while (acc < L) { const t = acc / L; out += `<path d="M-7 -6 L4 0 L-7 6" transform="translate(${ax + (bx - ax) * t},${ay + (by - ay) * t}) rotate(${ang})" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`; acc += step; } acc -= L; }
+    return out; };
+  const routeSvg = rp.map((p, i) => { const d = 'M' + p.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L');
+    const main = i === 0; const last = p[p.length - 1], prev = p[p.length - 2] || p[0]; const ang = Math.atan2(last[1] - prev[1], last[0] - prev[0]) * 180 / Math.PI;
+    return `<path d="${d}" fill="none" stroke="#fff" stroke-width="${main ? 13 : 10}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${main ? '#0a9a43' : '#3fb06a'}" stroke-width="${main ? 8 : 6}" stroke-linecap="round" stroke-linejoin="round" ${main ? '' : 'stroke-dasharray="1 0"'}/>${arrowsOn(p, main)}<path d="M-12 -11 L8 0 L-12 11 Z" transform="translate(${last[0]},${last[1]}) rotate(${ang})" fill="${main ? '#0a9a43' : '#3fb06a'}" stroke="#fff" stroke-width="2"/>`; }).join('');
+  // 설비 아이콘 (보이는 범위 안)
+  const inBox = (p) => p[0] > MB.x + 8 && p[0] < MB.x + MB.w - 8 && p[1] > MB.y + 8 && p[1] < MB.y + MB.h - 8;
+  let facSvg = ''; const near = { ext: 0, hyd: 0, alarm: 0 };
+  const placed = []; const bld0 = sh.b || evBld(a, here[0], here[1]);
+  FAC.filter((f) => f.a === a && (f.t === 'ext' || f.t === 'hyd_in' || f.t === 'alarm') && (!bld0 || bldOf(f) === bld0)).sort((u, v) => (u.t === 'ext') - (v.t === 'ext')).forEach((f) => { const p = S2([f.x, f.y]); if (!inBox(p)) return; if (placed.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 16)) return; if (Math.hypot(p[0] - S2(here)[0], p[1] - S2(here)[1]) < 30) return; placed.push(p); const kd = f.t === 'ext' ? 'ext' : f.t === 'hyd_in' ? 'hyd' : 'alarm'; near[kd]++; facSvg += evIcon(kd, p[0], p[1], 0.62); });
+  // 비상구
+  let exSvg = ''; const shown = [];
+  // 이 안내도 안에서만 쓰는 번호: 가장 가까운 비상구 = 1, 나머지 순서대로 (건물마다 번호가 겹치지 않게)
+  const DN = {}; let dnc = 0; [mainId].concat(exIds.filter((i) => i !== mainId)).forEach((i) => { if (i && ex[i] && !DN[i]) DN[i] = ++dnc; });
+  Object.entries(ex).filter(([i, e]) => e.a === a && !DN[i]).sort((u, v) => (+u[1].no || 0) - (+v[1].no || 0)).forEach(([i]) => { DN[i] = ++dnc; });
+  Object.entries(ex).filter(([i, e]) => e.a === a && (exIds.includes(i) || !e.b || !bld0 || e.b === bld0)).forEach(([i, e]) => { const p = S2([e.x, e.y]); if (!inBox(p)) return; shown.push(i); const isMain = i === mainId; const sel = exIds.includes(i);
+    const off = 30; exSvg += evIcon('exit', p[0], p[1], sel ? 1 : 0.7) + (!sel ? '' : evNum(DN[i], p[0] + (p[0] > MB.x + MB.w - 60 ? -off : off), p[1] - (p[1] < MB.y + 40 ? -off : off) * 0.9, isMain, 1)); });
+  const hp = S2(here);
+  const hereSvg = `<path d="M${hp[0]} ${hp[1] - 52} l-11 18 h22z" fill="#1f5fd6" opacity=".0"/>${evIcon('here', hp[0], hp[1], 1.15)}<g transform="translate(${hp[0]},${hp[1] - 34})"><rect x="-38" y="-13" width="76" height="24" rx="12" fill="#1f5fd6"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">현재위치</text></g>`;
+  const mainEx = ex[mainId] ? Object.assign({}, ex[mainId], { no: DN[mainId] }) : null, alt = exIds.filter((i) => i !== mainId && ex[i]).map((i) => Object.assign({}, ex[i], { no: DN[i] }));
+  const bld = sh.b || evBld(a, here[0], here[1]);
+  const title = `${cfg.site} ${bld} ${sh.place || ''}`.replace(/\s+/g, ' ').trim();
+  const tri = (t, x, y, w, s) => `<text x="${x}" y="${y}" font-size="${s || 14}" font-weight="700" fill="#1b1b1b">${evE(t[0])}</text><text x="${x}" y="${y + (s || 14) + 3}" font-size="10.5" fill="#444">${evE(t[1])}</text><text x="${x}" y="${y + (s || 14) + 16}" font-size="10.5" fill="#1d5aa6">${evE(t[2])}</text>`;
+  const stepIcon = (i, x, y, kind) => { const ic = { 0: '<path d="M-3 -9 a3 3 0 1 0 0.1 0 M-3 -3 v9 M-3 6 l-4 8 M-3 6 l4 8 M-3 0 l-6 4 M-3 0 l6 -3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 -8 q4 4 0 8 M11 -11 q7 7 0 14" stroke="#ff7b7b" stroke-width="2" fill="none"/>', 1: '<rect x="-10" y="-10" width="20" height="20" rx="4" fill="#fff"/><circle r="6" fill="#d32f2f"/>', 2: '<circle cx="-2" cy="-10" r="3" fill="#fff"/><path d="M-2 -6 l-4 8 l5 4 M-6 2 l-5 8 M-2 -4 l6 3 M1 6 l6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M6 0 h8 M10 -4 l4 4 l-4 4" stroke="#ff7b7b" stroke-width="2.2" fill="none"/>', 3: '<path d="M-12 10 h6 v-6 h6 v-6 h6 v-6 h6" stroke="#fff" stroke-width="2.6" fill="none"/><circle cx="-2" cy="-9" r="2.6" fill="#fff"/>' };
+    const ic2 = { 0: '<rect x="-4" y="-10" width="8" height="18" rx="3" fill="#ff6b6b"/><path d="M-2 -10 l-6 -4" stroke="#fff" stroke-width="2.4"/><circle cx="-9" cy="-14" r="3" fill="none" stroke="#fff" stroke-width="2"/>', 1: '<rect x="-8" y="-6" width="8" height="16" rx="3" fill="#ff6b6b"/><path d="M0 -2 q8 -2 10 -8" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M10 -12 q3 4 0 8" stroke="#ffb000" stroke-width="2" fill="none"/>', 2: '<rect x="-8" y="-6" width="8" height="16" rx="3" fill="#ff6b6b"/><path d="M-6 -8 h8 l3 4" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M6 0 q6 3 2 9 M9 -3 q8 5 2 13" stroke="#cfd8e3" stroke-width="2" fill="none"/>' };
+    return `<g transform="translate(${x},${y})"><circle r="21" fill="#222"/>${(kind === 'e' ? ic2 : ic)[i]}</g>`; };
+  const stepsSvg = EVT.steps.map((t, i) => { const y = 190 + i * 64; return `${stepIcon(i, 42, y + 4, 'f')}${i < 3 ? `<path d="M42 ${y + 30} l-5 -6 h10z" fill="#c8202f"/>` : ''}<text x="76" y="${y}" font-size="14.5" font-weight="700" fill="#1b1b1b">${i + 1}. ${evE(t[0])}</text><text x="76" y="${y + 16}" font-size="10.5" fill="#444">${evE(t[1])}</text><text x="76" y="${y + 29}" font-size="10.5" fill="#1d5aa6">${evE(t[2])}</text>`; }).join('');
+  const esvg = EVT.esteps.map((t, i) => { const y = 566 + i * 66; return `${stepIcon(i, 42, y + 4, 'e')}${i < 2 ? `<path d="M42 ${y + 30} l-5 -6 h10z" fill="#c8202f"/>` : ''}<text x="76" y="${y}" font-size="14.5" font-weight="700" fill="#1b1b1b">${i + 1}. ${evE(t[0])}</text><text x="76" y="${y + 16}" font-size="10.5" fill="#444">${evE(t[1])}</text><text x="76" y="${y + 29}" font-size="10.5" fill="#1d5aa6">${evE(t[2])}</text>`; }).join('');
+  const tipsSvg = EVT.tips.map((t, i) => { const y = 584 + i * 40; return `<circle cx="752" cy="${y - 4}" r="2.6" fill="#222"/><text x="762" y="${y}" font-size="12.5" font-weight="600" fill="#1b1b1b">${evE(t[0])}</text><text x="762" y="${y + 13}" font-size="9.5" fill="#555">${evE(t[1])}</text><text x="762" y="${y + 25}" font-size="9.5" fill="#1d5aa6">${evE(t[2])}</text>`; }).join('');
+  const legend = [['route', '피난동선', 'Evacuation route', 'Đường thoát hiểm'], ['here', '현재위치', 'You are here', 'Vị trí hiện tại'], ['exit', '비상구', 'Emergency exit', 'Lối thoát hiểm'], ['ext', '소화기', 'Extinguisher', 'Bình chữa cháy'], ['hyd', '옥내소화전', 'Fire hydrant', 'Họng nước'], ['alarm', '발신기', 'Fire alarm', 'Nút báo cháy']]
+    .map((l, i) => { const x = 470 + i * 80, y = 810; const ic = l[0] === 'route' ? `<path d="M${x - 16} ${y} h26" stroke="#0a9a43" stroke-width="7" stroke-linecap="round"/><path d="M${x + 4} ${y - 8} l9 8 l-9 8" fill="#0a9a43"/>` : evIcon(l[0], x - 4, y, l[0] === 'here' ? 0.75 : l[0] === 'exit' ? 0.7 : 0.95);
+      return `${ic}<text x="${x + 17}" y="${y - 4}" font-size="11" font-weight="700" fill="#1b1b1b">${l[1]}</text><text x="${x + 17}" y="${y + 8}" font-size="7.5" fill="#555">${l[2]}</text><text x="${x + 17}" y="${y + 17}" font-size="7.5" fill="#1d5aa6">${l[3]}</text>`; }).join('');
+  const floor = evFloorLabel(a);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${EV_W} ${EV_H}" width="${opt.w || EV_W}" height="${opt.h || EV_H}" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','IBM Plex Sans KR',sans-serif">
+  <rect width="${EV_W}" height="${EV_H}" fill="#fff"/>
+  <rect width="${EV_W}" height="82" fill="#c8202f"/>
+  <text x="24" y="60" font-size="50" font-weight="800" fill="#fff" letter-spacing="-1">피난안내도</text>
+  <text x="300" y="44" font-size="17" font-weight="700" fill="#fff" letter-spacing="1">EVACUATION DIAGRAM</text><text x="300" y="64" font-size="13" font-weight="600" fill="#ffd9dc">SƠ ĐỒ THOÁT HIỂM</text>
+  <text x="${EV_W - 110}" y="55" text-anchor="end" font-size="${title.length > 22 ? 21 : 25}" font-weight="700" fill="#fff">${evE(title)}</text>
+  <text x="${EV_W - 24}" y="62" text-anchor="end" font-size="46" font-weight="800" fill="#fff">${evE(floor)}</text>
+  ${tri(EVT.fire, 24, 112, 300, 20)}
+  ${stepsSvg}
+  <line x1="24" y1="456" x2="364" y2="456" stroke="#ddd"/>
+  ${tri(EVT.ext, 24, 490, 300, 20)}
+  ${esvg}
+  <rect x="${MB.x - 4}" y="${MB.y - 4}" width="${MB.w + 8}" height="${MB.h + 8}" rx="6" fill="#fff" stroke="#cfd4da"/>
+  <defs><clipPath id="mbc"><rect x="${MB.x}" y="${MB.y}" width="${MB.w}" height="${MB.h}"/></clipPath></defs>
+  <g clip-path="url(#mbc)"><g transform="${tf}"><image x="${qx0}" y="${qy0}" width="${qx1 - qx0}" height="${qy1 - qy0}" preserveAspectRatio="none" href="${img}" xlink:href="${img}"/></g>
+    ${routeSvg}${facSvg}${exSvg}${hereSvg}</g>
+  <g transform="translate(${MB.x + 10},${MB.y + 10})"><rect width="232" height="30" rx="15" fill="#1f2430" fill-opacity=".88"/><path d="M18 21 l7 -12 l7 12 z" fill="#fff"/><text x="40" y="20" font-size="12" font-weight="700" fill="#fff">안내도 위쪽 = 지금 바라보는 방향</text></g>
+  <rect x="${MB.x}" y="532" width="340" height="236" rx="12" fill="#fff" stroke="#0a8a3c" stroke-width="2.5"/>
+  <text x="${MB.x + 18}" y="562" font-size="17" font-weight="800" fill="#0a7a35">현재 위치에서 가장 가까운 비상구</text>
+  <text x="${MB.x + 18}" y="580" font-size="11" fill="#333">Nearest emergency exit · <tspan fill="#1d5aa6">Lối thoát hiểm gần nhất</tspan></text>
+  ${evIcon('exit', MB.x + 58, 628, 1.9)}${mainEx ? evNum(mainEx.no, MB.x + 148, 628, true, 1.9) : ''}
+  ${mainEx && mainEx.name ? `<text x="${MB.x + 196}" y="622" font-size="15" font-weight="700" fill="#1b1b1b">${evE(mainEx.name)}</text>` : ''}
+  <text x="${MB.x + 196}" y="${mainEx && mainEx.name ? 644 : 634}" font-size="12.5" fill="#333">초록 화살표를 따라 이동</text>
+  <text x="${MB.x + 18}" y="694" font-size="13" font-weight="600" fill="#1b1b1b">${alt.length ? `${evE(alt.map((e) => e.no + '번').join(', '))} 비상구도 이용할 수 있습니다.` : '연기·불길로 막히면 반대 방향 통로로 대피합니다.'}</text>
+  <text x="${MB.x + 18}" y="714" font-size="10.5" fill="#444">${alt.length ? `If exit ${mainEx ? mainEx.no : ''} is blocked, use exit ${alt.map((e) => e.no).join(', ')}.` : 'If blocked, use the opposite route.'}</text>
+  <text x="${MB.x + 18}" y="730" font-size="10.5" fill="#1d5aa6">${alt.length ? `Nếu lối ${mainEx ? mainEx.no : ''} bị chặn, dùng lối ${alt.map((e) => e.no).join(', ')}.` : 'Nếu bị chặn, đi theo hướng ngược lại.'}</text>
+  <rect x="740" y="532" width="${EV_W - 760}" height="236" rx="12" fill="#f4f5f7"/>
+  <text x="756" y="562" font-size="17" font-weight="800" fill="#c8202f">대피 시 주의사항</text><text x="904" y="562" font-size="10.5" fill="#555">SAFETY TIPS · LƯU Ý KHI THOÁT HIỂM</text>
+  ${tipsSvg}
+  <text x="756" y="752" font-size="15" font-weight="800" fill="#1b1b1b">화재 신고 <tspan fill="#c8202f">119</tspan><tspan font-size="10.5" font-weight="500" fill="#555">  Call 119 · Gọi 119</tspan></text>
+  <line x1="24" y1="784" x2="${EV_W - 24}" y2="784" stroke="#c8202f" stroke-width="2"/>
+  <text x="24" y="818" font-size="16" font-weight="800" fill="#1b1b1b">대상(주) 횡성공장</text>
+  <text x="388" y="814" font-size="13" font-weight="700" fill="#c8202f">| 범례 |</text>
+  ${legend}
+  <text x="${EV_W - 24}" y="806" text-anchor="end" font-size="11" fill="#555">소방안전관리자</text>
+  <text x="${EV_W - 24}" y="824" text-anchor="end" font-size="13.5" font-weight="700" fill="#1b1b1b">${evE(cfg.mgr)}</text>
+  <text x="${EV_W - 24}" y="838" text-anchor="end" font-size="8.5" fill="#999">No.${sh.no || ''} · ${evE((sh.at || '').slice(0, 10))}</text>
+  </svg>`;
+  return svg;
+}
+/* 범례가 소방안전관리자 글자와 겹치지 않도록 범례 x를 조정 */
+
+/* ---------- 출력 ---------- */
+async function evPrint(list) {
+  toast('안내도를 만드는 중… (' + list.length + '장)', 60000);
+  const pages = []; for (const sh of list) { try { pages.push(await evRender(sh)); } catch (e) { console.warn(e); } }
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
+  const d = f.contentDocument; d.open();
+  d.write(`<!doctype html><html><head><meta charset="utf-8"><title>피난안내도</title><style>@page{size:A3 landscape;margin:0}html,body{margin:0}.pg{width:420mm;height:297mm;page-break-after:always;display:flex;align-items:center;justify-content:center}.pg svg{width:420mm;height:297mm}</style></head><body>${pages.map((p) => `<div class="pg">${p}</div>`).join('')}</body></html>`);
+  d.close(); toast('인쇄 창에서 "PDF로 저장"을 고르면 파일로 받을 수 있습니다', 4000);
+  setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); }, 600);
+}
+async function evPNG(sh) {
+  const svg = await evRender(sh, { w: EV_W * 2.5, h: EV_H * 2.5 });
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  const im = await loadImg(url); const c = document.createElement('canvas'); c.width = EV_W * 2.5; c.height = EV_H * 2.5; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+  c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `피난안내도_${String(sh.no || '').padStart(2, '0')}_${(sh.b || '')}_${(sh.place || '').replace(/[\\/:*?"<>|\s]+/g, '_')}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png');
+}
+
+/* ---------- 목록 화면 ---------- */
+let EV_FB = '';
+function renderEvac() {
+  const L = evSheets(), ex = evExits(); const blds = [...new Set(L.map((s) => s.b || ''))].filter(Boolean);
+  const list = L.filter((s) => !EV_FB || s.b === EV_FB);
+  $('#evSub').textContent = `${L.length}장 · ${evSaved() ? '저장됨' : '초안(아직 저장 전)'} · 붙이는 위치에서 바라보는 방향 그대로 표시`;
+  $('#evBody').innerHTML = `${!evSaved() ? `<div class="ev-draft"><b>초안 ${L.length}장</b>은 도면과 유도등 위치로 자동 배치한 것입니다. 현장에서 붙일 위치·바라보는 방향·비상구를 확인한 뒤 <b>저장</b>하세요.<button class="btn sm" id="evSaveAll">초안 전체 저장</button></div>` : ''}
+    <div class="ev-f"><button class="${!EV_FB ? 'on' : ''}" data-b="">전체 ${L.length}</button>${blds.map((b) => `<button class="${EV_FB === b ? 'on' : ''}" data-b="${esc(b)}">${esc(b)} ${L.filter((s) => s.b === b).length}</button>`).join('')}</div>
+    <div class="ev-grid">${list.map((s) => { const m = ex[s.main]; return `<div class="ev-card" data-id="${s.id}"><div class="ev-th" data-id="${s.id}"><span class="ev-no">${s.no}</span><span class="ev-fl">${esc(evFloorLabel(s.a))}</span></div>
+      <div class="ev-b"><b>${esc(s.b || '')} ${esc(s.place || '')}</b><span>${esc(AMAP[s.a].label)}${m ? ` · 가까운 비상구 <em>${esc(m.name || m.b || '')}</em>` : ''}${s.face != null ? ` · 방향 ${Math.round(s.face)}°` : ''}</span></div>
+      <div class="ev-a"><button class="hbtn" data-v="${s.id}">보기</button><button class="hbtn" data-e="${s.id}">수정</button></div></div>`; }).join('') || '<p class="muted">안내도가 없습니다</p>'}</div>`;
+  $$('#evBody .ev-f button').forEach((b) => b.onclick = () => { EV_FB = b.dataset.b; renderEvac(); });
+  $$('#evBody [data-v]').forEach((b) => b.onclick = () => evView(b.dataset.v));
+  $$('#evBody .ev-th').forEach((b) => b.onclick = () => evView(b.dataset.id));
+  $$('#evBody [data-e]').forEach((b) => b.onclick = () => evEdit(b.dataset.e));
+  const sa = $('#evSaveAll'); if (sa) sa.onclick = evSaveSeed;
+  evThumbs(list);
+}
+async function evThumbs(list) {
+  for (const s of list) { const el = $(`#evBody .ev-th[data-id="${s.id}"]`); if (!el || el.dataset.done) continue; el.dataset.done = '1';
+    try { const svg = await evRender(s, { lite: 1 }); const u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); el.style.backgroundImage = `url('${u}')`; } catch (e) {}
+    if (curSheet() !== 'evacSheet') return; }
+}
+function evSaveSeed() {
+  if (!Auth.me) return; const d = JSON.parse(JSON.stringify(EV_SEED)); d.cfg = { site: evCfg().site, mgr: evCfg().mgr };
+  commit([{ p: ['meta', 'evac'], v: d }, lg('피난안내도', '초안 저장', `${Object.keys(d.sheets).length}장`)]); toast('초안을 저장했습니다'); renderEvac();
+}
+function evEnsureSaved() { if (!evSaved()) { const d = JSON.parse(JSON.stringify(EV_SEED)); d.cfg = evCfg(); commit([{ p: ['meta', 'evac'], v: d }]); } }
+/* 보기 */
+let EV_CUR = null;
+async function evView(id) {
+  const sh = evSheet(id); if (!sh) return; EV_CUR = id;
+  const L = evSheets(), i = L.findIndex((s) => s.id === id);
+  $('#evvTitle').textContent = `${sh.no}. ${sh.b || ''} ${sh.place || ''} (${AMAP[sh.a].label})`;
+  $('#evvBox').innerHTML = '<div class="ev-load">안내도를 그리는 중…</div>'; openModal('evvModal');
+  $('#evvPrev').disabled = i <= 0; $('#evvNext').disabled = i >= L.length - 1;
+  $('#evvPrev').onclick = () => evView(L[i - 1].id); $('#evvNext').onclick = () => evView(L[i + 1].id);
+  try { $('#evvBox').innerHTML = await evRender(sh); } catch (e) { $('#evvBox').innerHTML = `<p class="err">그리지 못했습니다: ${esc(e.message)}</p>`; }
+}
+function evOpenCfg() {
+  const c = evCfg(); $('#evcSite').value = c.site; $('#evcMgr').value = c.mgr; openModal('evcModal');
+}
+
+/* ---------- 편집 (도면 위에서) ---------- */
+function evEdit(id, fresh) {
+  const base = id ? evSheet(id) : fresh; if (!base) return;
+  EV.ed = JSON.parse(JSON.stringify(base)); EV.mode = null; closeModal('evvModal'); closeSheets();
+  if (EV.ed.a !== S.area) setArea(EV.ed.a, true);
+  document.body.classList.add('evediting'); const pn = $('#evPanel'), mp = document.getElementById('map'); if (mp && pn.parentElement !== mp.parentElement) mp.parentElement.appendChild(pn); pn.classList.add('on');
+  try { if (cluster && map.hasLayer(cluster)) { map.removeLayer(cluster); EV.hidCluster = 1; } } catch (e) {}
+  if (!EV.layer) EV.layer = L.layerGroup().addTo(map);
+  evPanel(); evDraw();
+  const h = evPts(EV.ed.here)[0], A = AMAP[EV.ed.a];
+  setTimeout(() => { try { map.invalidateSize(); if (h && map.getSize().x > 50) { const z = Math.min(map.getMaxZoom(), Math.max(map.getZoom(), Math.round(A.zmax - 2))); map.setView(pt(A, h[0], h[1]), z, { animate: false }); if (innerWidth <= 900) { const ph = $('#evPanel').getBoundingClientRect().height || 0; map.panBy([0, Math.round(ph / 2)], { animate: false }); } } } catch (e) { console.warn(e); } }, 120);
+}
+function evNew() {
+  const a = S.area, A = AMAP[a]; const c = map.getCenter(); const p = unpt(A, c);
+  const L = evSheets(); const no = Math.max(0, ...L.map((s) => s.no || 0)) + 1;
+  evEdit(null, { id: rid('ev'), no, a, b: evBld(a, p.x, p.y), place: '', here: `${Math.round(p.x)},${Math.round(p.y)}`, face: 0, ex: '', main: '', routes: '', pad: 12, isNew: 1 });
+  EV.mode = 'here'; evPanel(); toast('도면에서 안내도를 붙일 위치(현재위치)를 누르세요', 3000);
+}
+function evExitIcon(e, on, main) { return L.divIcon({ className: 'evx' + (on ? ' on' : '') + (main ? ' main' : ''), html: `<span>${e.no}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }); }
+function evDraw() {
+  const E = EV.ed; if (!E || !EV.layer) return; EV.layer.clearLayers(); const A = AMAP[E.a]; if (S.area !== E.a) return;
+  const ex = evExits(); const sel = String(E.ex || '').split(',').filter(Boolean);
+  // 경로
+  String(E.routes || '').split('|').filter(Boolean).forEach((r, i) => { const p = evPts(r).map((q) => pt(A, q[0], q[1])); L.polyline(p, { color: '#fff', weight: i ? 8 : 11, opacity: 0.9, interactive: false }).addTo(EV.layer); L.polyline(p, { color: i ? '#3fb06a' : '#0a9a43', weight: i ? 5 : 7, interactive: false }).addTo(EV.layer); });
+  if (EV.mode === 'draw' && EV.drawPts && EV.drawPts.length) L.polyline(EV.drawPts.map((q) => pt(A, q[0], q[1])), { color: '#f59e0b', weight: 6, dashArray: '8 6' }).addTo(EV.layer);
+  // 비상구 (최종 비상구 등록부)
+  Object.entries(ex).filter(([, e]) => e.a === E.a).forEach(([i, e]) => { const m = L.marker(pt(A, e.x, e.y), { icon: evExitIcon(e, sel.includes(i), E.main === i), zIndexOffset: 500 }).addTo(EV.layer);
+    m.bindTooltip(`비상구 ${e.no}${e.name ? ' · ' + esc(e.name) : ''} — 눌러서 ${sel.includes(i) ? '빼기' : '넣기'}`, { direction: 'top', offset: [0, -14] });
+    m.on('click', (ev) => { L.DomEvent.stop(ev); if (EV.mode === 'draw') return; const s2 = new Set(String(E.ex || '').split(',').filter(Boolean)); if (s2.has(i)) { s2.delete(i); if (E.main === i) E.main = ''; } else s2.add(i); E.ex = [...s2].join(','); if (!E.main && s2.size) E.main = [...s2][0]; evPanel(); evDraw(); }); });
+  // 현재위치 + 바라보는 방향
+  const h = evPts(E.here)[0]; if (!h) return; const r = (+E.face || 0) * Math.PI / 180, Lh = 160;
+  const tip = [h[0] + Math.sin(r) * Lh, h[1] - Math.cos(r) * Lh];
+  L.polyline([pt(A, h[0], h[1]), pt(A, tip[0], tip[1])], { color: '#1f5fd6', weight: 4, dashArray: '2 6', interactive: false }).addTo(EV.layer);
+  const hm = L.marker(pt(A, h[0], h[1]), { draggable: true, icon: L.divIcon({ className: 'evh', html: '<span>현재<br>위치</span>', iconSize: [46, 46], iconAnchor: [23, 23] }), zIndexOffset: 900 }).addTo(EV.layer);
+  hm.on('dragend', () => { const p = unpt(A, hm.getLatLng()); E.here = `${Math.round(p.x)},${Math.round(p.y)}`; evDraw(); evPanel(); });
+  const fm = L.marker(pt(A, tip[0], tip[1]), { draggable: true, icon: L.divIcon({ className: 'evf', html: `<span style="transform:rotate(${E.face || 0}deg)">▲</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }), zIndexOffset: 950 }).addTo(EV.layer);
+  fm.bindTooltip('끌어서 바라보는 방향 맞추기', { direction: 'top', offset: [0, -14] });
+  fm.on('drag', () => { const p = unpt(A, fm.getLatLng()); const ang = Math.atan2(p.x - h[0], -(p.y - h[1])) * 180 / Math.PI; E.face = Math.round((ang + 360) % 360); const ip = $('#evFace'); if (ip) ip.value = E.face; const lb = $('#evFaceL'); if (lb) lb.textContent = E.face + '°'; });
+  fm.on('dragend', () => { evDraw(); });
+}
+function evMapClick(e) {
+  if (!EV.ed || !document.body.classList.contains('evediting')) return false;
+  const E = EV.ed, A = AMAP[E.a]; if (S.area !== E.a) { toast('안내도가 있는 층으로 돌아가세요'); return true; }
+  const p = unpt(A, e.latlng);
+  if (EV.mode === 'here') { E.here = `${Math.round(p.x)},${Math.round(p.y)}`; E.b = evBld(E.a, p.x, p.y) || E.b; EV.mode = null; evAutoFace(E.a, p.x, p.y).then((f) => { E.face = f; evDraw(); evPanel(); }); evDraw(); evPanel(); return true; }
+  if (EV.mode === 'exit') { evAddExit(E.a, p.x, p.y); EV.mode = null; return true; }
+  if (EV.mode === 'draw') { (EV.drawPts = EV.drawPts || []).push([p.x, p.y]); evDraw(); evPanel(); return true; }
+  return true;
+}
+function evAddExit(a, x, y) {
+  const ex = evExits(); const b = evBld(a, x, y); const same = Object.values(ex).filter((e) => e.a === a && (e.b || '') === b);
+  const no = Math.max(0, ...same.map((e) => +e.no || 0)) + 1; const id = rid('x');
+  const name = prompt(`새 비상구 번호 ${no} — 이름(선택, 예: 동측 출입구)`, '') || '';
+  evEnsureSaved(); commit([{ p: ['meta', 'evac', 'exits', id], v: { a, x: Math.round(x), y: Math.round(y), no, b, name } }, lg('피난안내도', '비상구 추가', `${b} ${no}번`)]);
+  const E = EV.ed; const s2 = new Set(String(E.ex || '').split(',').filter(Boolean)); s2.add(id); E.ex = [...s2].join(','); if (!E.main) E.main = id; evDraw(); evPanel();
+}
+async function evDoAuto() {
+  const E = EV.ed; if (!String(E.ex || '').split(',').filter(Boolean).length) { const h = evPts(E.here)[0]; const ex = evExits(); const near = Object.entries(ex).filter(([, e]) => e.a === E.a).map(([i, e]) => ({ i, d: Math.hypot(e.x - h[0], e.y - h[1]) })).sort((p, q) => p.d - q.d).slice(0, 3); E.ex = near.map((n) => n.i).join(','); }
+  toast('경로를 계산하는 중…', 20000);
+  const rs = await evAutoRoutes(E); if (!rs.length) { toast('경로를 찾지 못했습니다. 직접 그려 주세요', 3500); return; }
+  const top = rs.slice(0, 3); E.main = top[0].id; E.ex = top.map((r) => r.id).join(','); E.routes = top.map((r) => evStr(r.p)).join('|');
+  toast(`가장 가까운 비상구는 ${evExits()[E.main].no}번입니다`, 3000); evDraw(); evPanel();
+}
+function evPanel() {
+  const E = EV.ed; if (!E) return; const ex = evExits(); const sel = String(E.ex || '').split(',').filter((i) => ex[i]);
+  const nR = String(E.routes || '').split('|').filter(Boolean).length;
+  $('#evPanel').innerHTML = `<div class="evp-h"><b>${E.isNew ? '새 피난안내도' : `안내도 ${E.no}번 수정`}</b><button class="x" id="evpX" aria-label="닫기">✕</button></div>
+  <div class="evp-b">
+    <label>번호<input id="evNo" type="number" value="${E.no || ''}"></label>
+    <label>건물<input id="evB" value="${esc(E.b || '')}" placeholder="예: 생산2동"></label>
+    <label class="full">붙이는 위치 이름<input id="evPlace" value="${esc(E.place || '')}" placeholder="예: 속넣기실 출입구"></label>
+    <div class="full evp-row"><span>① 현재위치</span><button class="hbtn ${EV.mode === 'here' ? 'on' : ''}" id="evHere">${EV.mode === 'here' ? '도면을 누르세요…' : '도면에서 다시 찍기'}</button></div>
+    <div class="full evp-row"><span>② 바라보는 방향 <em id="evFaceL">${Math.round(E.face || 0)}°</em></span><button class="hbtn" id="evFaceAuto">가까운 벽으로 자동</button></div>
+    <div class="full evp-row2">${[0, 90, 180, 270].map((d) => `<button class="hbtn ${Math.round(E.face || 0) === d ? 'on' : ''}" data-face="${d}">${{ 0: '▲ 위', 90: '▶ 오른쪽', 180: '▼ 아래', 270: '◀ 왼쪽' }[d]}</button>`).join('')}</div>
+    <input class="full" type="range" id="evFace" min="0" max="359" step="5" value="${Math.round(E.face || 0)}">
+    <p class="full evp-hint">안내도를 벽에 붙이면 보는 사람은 <b>벽 쪽</b>을 바라봅니다. 도면 기준으로 그 방향을 고르거나 파란 ▲를 끌어 맞추세요. 안내도에서는 이 방향이 위로 갑니다.</p>
+    <div class="full evp-row"><span>③ 비상구 <em>${sel.length}개</em></span><button class="hbtn ${EV.mode === 'exit' ? 'on' : ''}" id="evAddX">${EV.mode === 'exit' ? '도면을 누르세요…' : '+ 새 비상구'}</button></div>
+    <div class="full evp-ex">${sel.map((i) => `<label class="evp-xi ${E.main === i ? 'main' : ''}"><input type="radio" name="evMain" value="${i}" ${E.main === i ? 'checked' : ''}><b>${ex[i].no}</b>${esc(ex[i].name || ex[i].b || '')}<span>${E.main === i ? '가장 가까움' : ''}</span></label>`).join('') || '<span class="evp-hint">도면의 초록 번호를 누르면 이 안내도에 넣습니다</span>'}</div>
+    <div class="full evp-row"><span>④ 피난동선 <em>${nR}개</em></span><button class="hbtn" id="evAuto">자동 경로</button></div>
+    <div class="full evp-row2"><button class="hbtn ${EV.mode === 'draw' ? 'on' : ''}" id="evDraw">${EV.mode === 'draw' ? `그리는 중 (${(EV.drawPts || []).length}점)` : '직접 그리기'}</button>${EV.mode === 'draw' ? '<button class="hbtn" id="evDrawUndo">한 점 취소</button><button class="hbtn pri" id="evDrawOk">선 완성</button>' : `<button class="hbtn" id="evClr">동선 지우기</button>`}</div>
+    ${EV.mode === 'draw' ? '<p class="full evp-hint">현재위치에서 비상구까지 꺾이는 곳마다 차례로 누르세요. 처음 그린 선이 주 동선이 됩니다.</p>' : ''}
+    <label class="full">표시 여유 <input type="range" id="evPad" min="2" max="40" value="${E.pad || 12}"></label>
+  </div>
+  <div class="evp-f">${!E.isNew ? '<button class="hbtn danger" id="evDel">삭제</button>' : ''}<span class="sp"></span><button class="hbtn" id="evPrev">미리보기</button><button class="btn sm" id="evOk">저장</button></div>`;
+  const P = $('#evPanel');
+  const bind = (sel, fn) => { const el = P.querySelector(sel); if (el) el.onclick = fn; };
+  $('#evNo').oninput = (e) => { E.no = +e.target.value || E.no; }; $('#evB').oninput = (e) => { E.b = e.target.value; }; $('#evPlace').oninput = (e) => { E.place = e.target.value; };
+  $('#evFace').oninput = (e) => { E.face = +e.target.value; $('#evFaceL').textContent = E.face + '°'; evDraw(); };
+  P.querySelectorAll('[data-face]').forEach((b) => b.onclick = () => { E.face = +b.dataset.face; evPanel(); evDraw(); });
+  $('#evPad').oninput = (e) => { E.pad = +e.target.value; };
+  $('#evpX').onclick = evCancel;
+  $('#evHere').onclick = () => { EV.mode = EV.mode === 'here' ? null : 'here'; evPanel(); };
+  $('#evFaceAuto').onclick = async () => { const h = evPts(E.here)[0]; E.face = await evAutoFace(E.a, h[0], h[1]); evPanel(); evDraw(); };
+  $('#evAddX').onclick = () => { EV.mode = EV.mode === 'exit' ? null : 'exit'; evPanel(); };
+  P.querySelectorAll('input[name=evMain]').forEach((r) => r.onchange = () => { E.main = r.value; const rr = String(E.routes || '').split('|').filter(Boolean); evPanel(); evDraw(); });
+  $('#evAuto').onclick = evDoAuto;
+  $('#evDraw').onclick = () => { if (EV.mode === 'draw') return; EV.mode = 'draw'; const h = evPts(E.here)[0]; EV.drawPts = [h]; evPanel(); };
+  bind('#evDrawUndo', () => { if (EV.drawPts.length > 1) EV.drawPts.pop(); evDraw(); evPanel(); });
+  bind('#evDrawOk', () => { if ((EV.drawPts || []).length >= 2) { const rr = String(E.routes || '').split('|').filter(Boolean); rr.push(evStr(EV.drawPts)); E.routes = rr.join('|'); } EV.mode = null; EV.drawPts = null; evDraw(); evPanel(); });
+  bind('#evClr', () => { E.routes = ''; evDraw(); evPanel(); });
+  bind('#evDel', async () => { const r = await askReason('피난안내도 삭제', `<b>${E.no}. ${esc(E.b || '')} ${esc(E.place || '')}</b> 안내도를 삭제합니다.`); if (!r) return;
+    evEnsureSaved(); const old = evSheet(E.id); commit([{ p: ['meta', 'evac', 'sheets', E.id], v: null }, trashOp('evac', E.id, old || E, r, `피난안내도 ${E.no}. ${E.b || ''} ${E.place || ''}`), lg('피난안내도', '삭제', `${E.no}. ${E.place || ''} · 사유: ${r}`)]); evCancel(); toast('삭제했습니다 (보관함 30일)'); });
+  $('#evPrev').onclick = () => { evShowTemp(); };
+  $('#evOk').onclick = evSave;
+}
+async function evShowTemp() { const E = EV.ed; $('#evvTitle').textContent = `미리보기 · ${E.no}. ${E.b || ''} ${E.place || ''}`; $('#evvBox').innerHTML = '<div class="ev-load">그리는 중…</div>'; $('#evvPrev').disabled = $('#evvNext').disabled = true; openModal('evvModal'); try { $('#evvBox').innerHTML = await evRender(E); } catch (e) { $('#evvBox').innerHTML = `<p class="err">${esc(e.message)}</p>`; } EV_CUR = null; }
+function evSave() {
+  const E = EV.ed; if (!E) return; if (!E.place) { toast('붙이는 위치 이름을 입력하세요'); $('#evPlace').focus(); return; }
+  const v = { no: +E.no || 1, a: E.a, b: E.b || '', place: E.place, here: E.here, face: Math.round(+E.face || 0), ex: E.ex || '', main: E.main || '', routes: E.routes || '', pad: +E.pad || 12, at: nowISO(), by: (Auth.me && Auth.me.name) || '' };
+  evEnsureSaved(); commit([{ p: ['meta', 'evac', 'sheets', E.id], v }, lg('피난안내도', E.isNew ? '추가' : '수정', `${v.no}. ${v.b} ${v.place}`)]);
+  toast('저장했습니다'); const id = E.id; evCancel(); showSheet('evacSheet'); setTimeout(() => evView(id), 200);
+}
+function evCancel() { EV.ed = null; EV.mode = null; EV.drawPts = null; if (EV.layer) EV.layer.clearLayers(); document.body.classList.remove('evediting'); $('#evPanel').classList.remove('on'); try { if (EV.hidCluster && cluster) { map.addLayer(cluster); EV.hidCluster = 0; renderMarkers(); } } catch (e) {} }
+
+$('#evCfg').onclick=evOpenCfg;
+$('#evcOk').onclick=()=>{const v={site:$('#evcSite').value.trim()||'횡성종가공장',mgr:$('#evcMgr').value.trim()};evEnsureSaved();commit([{p:['meta','evac','cfg'],v},lg('피난안내도','설정 변경',v.mgr)]);closeModal('evcModal');toast('저장했습니다');renderEvac()};
+$('#evNewBtn').onclick=()=>{closeSheets();evNew()};
+$('#evPrintAll').onclick=()=>{const L=evSheets().filter(s=>!EV_FB||s.b===EV_FB);if(!L.length)return;if(!confirm(`${EV_FB||'전체'} ${L.length}장을 인쇄(PDF) 창으로 보냅니다. 장수가 많으면 1~2분 걸립니다.`))return;evPrint(L)};
+$('#evvPrint').onclick=()=>{const sh=EV_CUR?evSheet(EV_CUR):EV.ed;if(sh)evPrint([sh])};
+$('#evvPng').onclick=()=>{const sh=EV_CUR?evSheet(EV_CUR):EV.ed;if(sh)evPNG(sh)};
+$('#evvEdit').onclick=()=>{if(EV_CUR)evEdit(EV_CUR);else closeModal('evvModal')};
+map.on('click',e=>{if(document.body.classList.contains('evediting'))evMapClick(e)});
 
 /* ---------- Firebase (클라우드 공유 · 설치 없이 실시간) ---------- */
 const FBK='hs_fire_fbcfg', MODEK='hs_fire_mode';
@@ -17616,13 +18101,13 @@ $('#pwLater').onclick=()=>{$('#pwModal').dataset.sticky='';closeModal('pwModal')
 
 /* ---------- sheets / navigation ---------- */
 function showSheet(id){if(S.pick)cancelPick();closeDetail();$$('.sheet').forEach(s=>s.classList.toggle('on',s.id===id));$('#notesBtn').classList.toggle('on',id==='notesSheet');$('#listBtn').classList.toggle('on',id==='listSheet');
-  ({homeSheet:renderHome,notesSheet:renderNoteCards,listSheet:()=>{fillZoneSel();renderTable()},crewSheet:renderCrew,mgmtSheet:renderMgmt,extSheet:renderExt})[id]();renderFloors();const b=$('#'+id+' .sh-body');if(b)b.scrollTop=0}
+  ({homeSheet:renderHome,notesSheet:renderNoteCards,listSheet:()=>{fillZoneSel();renderTable()},crewSheet:renderCrew,mgmtSheet:renderMgmt,extSheet:renderExt,evacSheet:renderEvac})[id]();renderFloors();const b=$('#'+id+' .sh-body');if(b)b.scrollTop=0}
 function closeSheets(){const was=curSheet();$$('.sheet').forEach(s=>s.classList.remove('on'));$('#notesBtn').classList.remove('on');$('#listBtn').classList.remove('on');if(was){renderFloors();setTimeout(()=>map.invalidateSize(),0)}}
 $$('[data-close]').forEach(b=>b.onclick=closeSheets);
 $('#notesBtn').onclick=()=>curSheet()==='notesSheet'?closeSheets():showSheet('notesSheet');
 $('#listBtn').onclick=()=>curSheet()==='listSheet'?closeSheets():showSheet('listSheet');
 $('#floors').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.nav){showSheet({home:'homeSheet',ext:'extSheet',crew:'crewSheet',mgmt:'mgmtSheet'}[b.dataset.nav]);return}
+  if(b.dataset.nav){showSheet({home:'homeSheet',ext:'extSheet',crew:'crewSheet',evac:'evacSheet',mgmt:'mgmtSheet'}[b.dataset.nav]);return}
   const P=S.pick;closeSheets();
   if(P&&P.mode==='add'){closeModal('facModal');pickLayer.clearLayers();S.pick.ll=null;setArea(b.dataset.a);toast(`${AMAP[b.dataset.a].label} 도면 · 설치할 위치를 클릭하세요`);return}
   if(P)cancelPick();closeDetail();setArea(b.dataset.a);b.scrollIntoView({inline:'nearest',block:'nearest'})});
