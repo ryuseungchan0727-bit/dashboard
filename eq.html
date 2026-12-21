@@ -224,6 +224,16 @@ input.inp.search{flex:1;min-width:180px}
 .pp-drop.flash{border-color:#2e7d32;background:#e8f5e9}
 .pp-drop kbd{font-family:inherit;font-size:11px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--surface);color:var(--ink-2)}
 @media (max-width:720px){.pp-btns .btn{flex:1 1 auto;justify-content:center}}
+.pkseg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:9px;padding:2px;gap:2px;flex:none}
+.pkseg button{border:0;background:transparent;color:#fff;font:inherit;font-size:12.5px;font-weight:600;height:28px;padding:0 10px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.pkseg button.on{background:#fff;color:var(--ink)}
+.pksel{height:32px;border-radius:8px;border:0;background:#fff;color:var(--ink);padding:0 8px;font:inherit;font-size:13px;font-weight:600;flex:none;max-width:150px}
+.pickbar .pksnap.on{background:#fff;color:var(--ink)}
+#eqmap.drawing,#eqmap.drawing .leaflet-interactive{cursor:crosshair!important}
+.eqpin.sm span{width:24px;height:24px;border-width:2px}.eqpin.sm span svg{width:12px;height:12px}
+.eqh{border-radius:50%;background:#fff;border:3px solid #9a5b00;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:grab}
+.eqh.wid{border-color:#2563eb}.eqh.mov{background:#9a5b00;border-color:#fff;cursor:move}
+@media (max-width:720px){.eqh{width:28px!important;height:28px!important;margin:-14px 0 0 -14px!important}.pksel{max-width:none;flex:1}}
 </style></head>
 <body>
 <div class="login" id="login" hidden>
@@ -617,6 +627,92 @@ async function needLeaflet() {
 const M = { map: null, overlay: null, layer: null, area: null, ghost: null };
 try { S.area = localStorage.getItem('eq-area') || (PLANS[0] && PLANS[0].key); } catch (e) { S.area = PLANS[0] && PLANS[0].key; }
 const toLL = (p, x, y) => [p.H - y, x];
+const ST_COL = { over: '#c8321f', d30: '#d97706', d90: '#b88a00', ok: '#16794f', first: '#6a43c7', na: '#6b7280' };
+/* ===== 설비 모양 (길이·폭·방향 조절) ===== */
+const EQK = {
+  conv: { n: '컨베이어', re: /컨베이어|conveyor/i, line: 1, l: 360, w: 46 },
+  vlift: { n: '수직반송기', re: /수직반송|승강기|엘리베이터/, l: 90, w: 90 },
+  robot: { n: '산업용 로봇', re: /로봇/, l: 110, w: 110 },
+  mixer: { n: '혼합기', re: /혼합|믹서|교반/, l: 100, w: 100 },
+  crusher: { n: '분쇄·파쇄기', re: /분쇄|파쇄/, l: 100, w: 80 },
+  cutter: { n: '절단기', re: /절단|슬라이서|커터|세절/, l: 100, w: 70 },
+  press: { n: '압착기·프레스', re: /압착|프레스|탈수/, l: 110, w: 80 },
+  tank: { n: '압력용기·탱크', re: /압력용기|탱크|리시버|콤프|압축기|보일러/, line: 1, l: 130, w: 64 },
+  hoist: { n: '호이스트·크레인', re: /호이스트|크레인|hoist/i, line: 1, l: 400, w: 70 },
+  aerial: { n: '고소작업대', re: /고소작업대|리프트/, l: 110, w: 56 },
+  etc: { n: '기타(사각형)', re: /$^/, l: 100, w: 80 },
+};
+function eqKindOf(it) { const t = (it && (it.name + ' ' + (it.use || ''))) || ''; return Object.keys(EQK).find((k) => EQK[k].re.test(t)) || 'etc'; }
+function eqPrims(g) {
+  const L2 = g.l / 2, W2 = g.w / 2, m = Math.min(L2, W2), out = [];
+  const rect = (x1, y1, x2, y2, o) => out.push(Object.assign({ t: 'poly', p: [[x1, y1], [x2, y1], [x2, y2], [x1, y2]] }, o));
+  const circ = (cx, cy, r, o, n = 28) => out.push(Object.assign({ t: 'poly', p: Array.from({ length: n }, (_, i) => [cx + r * Math.cos(i / n * 2 * Math.PI), cy + r * Math.sin(i / n * 2 * Math.PI)]) }, o));
+  const line = (pts, o) => out.push(Object.assign({ t: 'line', p: pts }, o));
+  const stadium = (o) => { const r = W2, n = 12, p = []; for (let i = 0; i <= n; i++) { const a = -Math.PI / 2 + i / n * Math.PI; p.push([L2 - r + r * Math.cos(a), r * Math.sin(a)]); } for (let i = 0; i <= n; i++) { const a = Math.PI / 2 + i / n * Math.PI; p.push([-L2 + r + r * Math.cos(a), r * Math.sin(a)]); } out.push(Object.assign({ t: 'poly', p }, o)); };
+  const body = { body: 1 };
+  switch (g.k) {
+    case 'conv': { stadium(body); const st = Math.max(W2 * 1.1, g.l / 16); for (let u = -L2 + W2; u <= L2 - W2 + 0.1; u += st) line([[u, -W2 * 0.82], [u, W2 * 0.82]], { thin: 1 }); circ(-L2 + W2, 0, W2 * 0.55, { thin: 1 }); circ(L2 - W2, 0, W2 * 0.55, { thin: 1 }); break; }
+    case 'tank': { if (g.l > g.w * 1.15) { stadium(body); line([[-L2 * 0.45, -W2], [-L2 * 0.45, W2]], {}); line([[L2 * 0.45, -W2], [L2 * 0.45, W2]], {}); } else { circ(0, 0, m, body); circ(0, 0, m * 0.6, { thin: 1 }); } circ(0, -W2 * 0.0, Math.min(m * 0.18, 10), { dot: 1 }); break; }
+    case 'hoist': rect(-L2, -W2, L2, W2, { body: 1, faint: 1 }); line([[-L2, -W2], [L2, -W2]], { thick: 1 }); line([[-L2, W2], [L2, W2]], { thick: 1 }); rect(-W2 * 0.55, -W2, W2 * 0.55, W2, {}); circ(0, 0, W2 * 0.32, { thin: 1 }); line([[-L2, 0], [L2, 0]], { dash: 1 }); break;
+    case 'vlift': rect(-L2, -W2, L2, W2, body); rect(-L2 * 0.72, -W2 * 0.72, L2 * 0.72, W2 * 0.72, { thin: 1 }); line([[-L2 * 0.25, W2 * 0.5], [-L2 * 0.25, -W2 * 0.5]], {}); line([[-L2 * 0.42, -W2 * 0.25], [-L2 * 0.25, -W2 * 0.5], [-L2 * 0.08, -W2 * 0.25]], {}); line([[L2 * 0.25, -W2 * 0.5], [L2 * 0.25, W2 * 0.5]], {}); line([[L2 * 0.08, W2 * 0.25], [L2 * 0.25, W2 * 0.5], [L2 * 0.42, W2 * 0.25]], {}); break;
+    case 'robot': rect(-L2, -W2, L2, W2, { body: 1, faint: 1, dash: 1 }); circ(-L2 * 0.35, W2 * 0.3, m * 0.36, body); line([[-L2 * 0.35, W2 * 0.3], [L2 * 0.05, -W2 * 0.45], [L2 * 0.62, -W2 * 0.1]], { thick: 1 }); line([[L2 * 0.62, -W2 * 0.1], [L2 * 0.8, -W2 * 0.3]], {}); line([[L2 * 0.62, -W2 * 0.1], [L2 * 0.8, W2 * 0.1]], {}); break;
+    case 'mixer': rect(-L2, -W2, L2, W2, body); circ(0, 0, m * 0.8, { thin: 1 }); [0, 120, 240].forEach((d) => { const a = d * Math.PI / 180; line([[0, 0], [m * 0.7 * Math.cos(a), m * 0.7 * Math.sin(a)]], { thick: 1 }); }); break;
+    case 'crusher': { rect(-L2, -W2, L2, W2, body); circ(-L2 * 0.32, 0, m * 0.55, { thin: 1 }); circ(L2 * 0.32, 0, m * 0.55, { thin: 1 }); const z = [], n = 8; for (let i = 0; i <= n; i++) z.push([-L2 * 0.8 + i * L2 * 1.6 / n, (i % 2 ? 1 : -1) * W2 * 0.18]); line(z, {}); break; }
+    case 'cutter': rect(-L2, -W2, L2, W2, body); line([[-L2 * 0.75, W2 * 0.7], [L2 * 0.75, -W2 * 0.7]], { thick: 1 }); circ(L2 * 0.75, -W2 * 0.7, m * 0.14, { dot: 1 }); line([[-L2 * 0.75, -W2 * 0.55], [L2 * 0.1, -W2 * 0.55]], { thin: 1, dash: 1 }); break;
+    case 'press': rect(-L2, -W2, L2, W2, body); rect(-L2 * 0.82, -W2 * 0.75, -L2 * 0.55, W2 * 0.75, { dot: 1 }); rect(L2 * 0.55, -W2 * 0.75, L2 * 0.82, W2 * 0.75, { dot: 1 }); line([[-L2 * 0.42, 0], [-L2 * 0.1, 0]], {}); line([[-L2 * 0.22, -W2 * 0.18], [-L2 * 0.1, 0], [-L2 * 0.22, W2 * 0.18]], {}); line([[L2 * 0.42, 0], [L2 * 0.1, 0]], {}); line([[L2 * 0.22, -W2 * 0.18], [L2 * 0.1, 0], [L2 * 0.22, W2 * 0.18]], {}); break;
+    case 'aerial': rect(-L2, -W2, L2, W2, body); line([[-L2 * 0.8, -W2 * 0.7], [L2 * 0.8, W2 * 0.7]], {}); line([[-L2 * 0.8, W2 * 0.7], [L2 * 0.8, -W2 * 0.7]], {}); [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => circ(a * L2 * 0.82, b * W2 * 0.72, m * 0.12, { dot: 1 }, 10)); break;
+    default: rect(-L2, -W2, L2, W2, body); rect(-L2 * 0.8, -W2 * 0.7, L2 * 0.8, W2 * 0.7, { thin: 1, dash: 1 });
+  }
+  return out;
+}
+function eqXf(g) { const r = (g.r || 0) * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return ([u, v]) => [g.cx + u * c - v * s, g.cy + u * s + v * c]; }
+function eqShape(L, p, g, col, sel) {
+  const f = eqXf(g), w = sel ? 1.4 : 1;
+  return eqPrims(g).map((q) => { const ll = q.p.map((pt) => { const [x, y] = f(pt); return toLL(p, x, y); });
+    const o = { color: col, weight: (q.thick ? 4 : q.thin ? 1.6 : 2.4) * w, opacity: 0.95, lineCap: 'round', lineJoin: 'round', dashArray: q.dash ? '5 4' : null, interactive: !!q.body };
+    if (q.t === 'poly') return L.polygon(ll, Object.assign(o, q.body ? { fillColor: col, fillOpacity: q.faint ? 0.07 : 0.2, weight: (sel ? 3.5 : 2.6) } : { fill: !!q.dot, fillColor: col, fillOpacity: q.dot ? 0.85 : 0 }));
+    return L.polyline(ll, o); });
+}
+function eqNewG(k, x1, y1, x2, y2, snap) {
+  const d = EQK[k] || EQK.etc;
+  if (x2 == null) return { k, cx: x1, cy: y1, l: d.l, w: d.w, r: 0 };
+  if (d.line) { let r = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI; if (snap) r = eqSnapR(r); const L0 = Math.hypot(x2 - x1, y2 - y1), rr = r * Math.PI / 180;
+    return { k, cx: x1 + Math.cos(rr) * L0 / 2, cy: y1 + Math.sin(rr) * L0 / 2, l: Math.max(L0, 10), w: Math.min(d.w, Math.max(14, L0 * 0.5)), r: (r + 360) % 360 }; }
+  return { k, cx: (x1 + x2) / 2, cy: (y1 + y2) / 2, l: Math.max(Math.abs(x2 - x1), 10), w: Math.max(Math.abs(y2 - y1), 10), r: 0 };
+}
+function eqSnapR(r) { const q = Math.round(r / 90) * 90; return Math.abs(r - q) < 12 ? q : r; }
+function eqEditShape(L, p) {
+  const g = S.pick.ll.g, f = eqXf(g); const shapeG = L.featureGroup(eqShape(L, p, g, '#9a5b00', true)).addTo(M.layer);
+  const H = (cls, pt, onMove) => { const [x, y] = f(pt); const mk = L.marker(toLL(p, x, y), { draggable: true, icon: L.divIcon({ className: 'eqh ' + cls, iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: 1000 }).addTo(M.layer);
+    mk.on('drag', (e) => { const q = PLAN[S.area]; const ll = e.target.getLatLng(); onMove(Math.max(0, Math.min(q.W, ll.lng)), Math.max(0, Math.min(q.H, q.H - ll.lat))); redraw(); });
+    mk.on('dragend', () => renderMap()); return mk; };
+  const redraw = () => { shapeG.clearLayers(); eqShape(L, p, g, '#9a5b00', true).forEach((z) => shapeG.addLayer(z)); S.pick.ll.x = g.cx; S.pick.ll.y = g.cy; };
+  const snap = S.pickSnap !== false, line = !!EQK[g.k].line;
+  const end = (sign) => (x, y) => { const r0 = (g.r || 0) * Math.PI / 180; const fx = g.cx - sign * Math.cos(r0) * g.l / 2, fy = g.cy - sign * Math.sin(r0) * g.l / 2; // 반대쪽 끝은 고정
+    let r = Math.atan2(sign * (y - fy), sign * (x - fx)) * 180 / Math.PI; if (!line) r = g.r || 0; else if (snap) r = eqSnapR(r); const rr = r * Math.PI / 180;
+    const Lnew = Math.max(10, line ? Math.hypot(x - fx, y - fy) : Math.abs((x - fx) * Math.cos(rr) + (y - fy) * Math.sin(rr)));
+    g.r = (r + 360) % 360; g.l = Lnew; g.cx = fx + sign * Math.cos(rr) * Lnew / 2; g.cy = fy + sign * Math.sin(rr) * Lnew / 2; };
+  H('end', [g.l / 2, 0], end(1)); H('end', [-g.l / 2, 0], end(-1));
+  H('wid', [0, g.w / 2], (x, y) => { const r0 = (g.r || 0) * Math.PI / 180; g.w = Math.max(8, 2 * Math.abs(-(x - g.cx) * Math.sin(r0) + (y - g.cy) * Math.cos(r0))); });
+  H('mov', [0, 0], (x, y) => { g.cx = x; g.cy = y; });
+}
+function eqDragInit(L) {
+  const el = M.map.getContainer(); let d = null;
+  const cur = (e) => { const q = PLAN[S.area]; const ll = M.map.mouseEventToLatLng(e); return [Math.max(0, Math.min(q.W, ll.lng)), Math.max(0, Math.min(q.H, q.H - ll.lat))]; };
+  const ghost = (g) => { const p = PLAN[S.area]; if (M.ghost) M.layer.removeLayer(M.ghost); M.ghost = L.featureGroup(eqShape(L, p, g, '#9a5b00', true)).addTo(M.layer); };
+  const active = () => S.pick && S.pick.mode === 'shape' && !(S.pick.ll && S.pick.ll.g);
+  el.addEventListener('pointerdown', (e) => {
+    if (!active() || e.button > 0 || e.target.closest('.leaflet-control,.pickbar,.eqh')) return;
+    if (d && d.id !== e.pointerId) { d = null; if (M.ghost) { M.layer.removeLayer(M.ghost); M.ghost = null; } return; } // 두 손가락 = 확대
+    e.preventDefault(); e.stopPropagation(); d = { id: e.pointerId, s: cur(e), sx: e.clientX, sy: e.clientY, k: S.pick.kind || 'etc' }; try { el.setPointerCapture(e.pointerId); } catch (er) {}
+  }, true);
+  el.addEventListener('pointermove', (e) => { if (!d || e.pointerId !== d.id) return; e.preventDefault(); if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 6) return; const c = cur(e); d.g = eqNewG(d.k, d.s[0], d.s[1], c[0], c[1], S.pickSnap !== false); ghost(d.g); }, true);
+  const end = (e) => { if (!d || e.pointerId !== d.id) return; let g = d.g; const s0 = d.s, k = d.k; d = null; try { el.releasePointerCapture(e.pointerId); } catch (er) {}
+    if (e.type === 'pointercancel') { if (M.ghost) { M.layer.removeLayer(M.ghost); M.ghost = null; } return; }
+    if (!g) g = eqNewG(k, s0[0], s0[1]); // 한 번 누르면 기본 크기로
+    S.pick.ll = { a: S.area, x: Math.round(g.cx), y: Math.round(g.cy), g }; renderMap(); };
+  el.addEventListener('pointerup', end, true); el.addEventListener('pointercancel', end, true);
+}
 function renderMap() {
   const placed = S.items.filter((x) => x.loc && PLAN[x.loc.a]);
   const un = S.items.filter((x) => !(x.loc && PLAN[x.loc.a])).sort((a, b) => status(a).o - status(b).o);
@@ -636,7 +732,18 @@ function renderMap() {
   $('#mp-uhint').textContent = canEdit() ? '설비를 눌러 도면에서 위치를 찍어 주세요' : '관리자·관리감독자가 위치를 지정합니다';
   $('#mp-un').innerHTML = un.map((x) => rowHTML(x)).join('') || '<div class="empty">모든 설비의 위치가 지정되었습니다</div>';
   $$('#mp-un .row').forEach((b) => b.onclick = () => canEdit() ? startPick(b.dataset.id) : openItem(b.dataset.id));
-  $('#mp-pick').innerHTML = pickIt ? `<div class="pickbar"><b>'${esc(pickIt.name)} · ${esc(pickIt.place || '')}' 위치를 도면에서 눌러 주세요${S.pick.ll ? ' — 이 위치로 저장할까요?' : ''}</b>${S.pick.ll ? '<button class="btn sm acc" id="pk-ok">여기로 지정</button>' : ''}<button class="btn sm" id="pk-x">취소</button></div>` : '';
+  const pm = S.pick ? (S.pick.mode || 'pt') : 'pt', pkd = S.pick ? (S.pick.kind || eqKindOf(pickIt)) : 'etc', hasG = !!(S.pick && S.pick.ll && S.pick.ll.g);
+  const pmsg = !S.pick ? '' : pm === 'pt' ? (S.pick.ll ? ' — 이 위치로 저장할까요?' : ' 위치를 도면에서 눌러 주세요')
+    : hasG ? ' — 동그라미 손잡이로 길이·폭·방향을 맞추고 가운데 손잡이로 옮기세요' : (EQK[pkd].line ? ' — 시작점에서 끝점까지 끌어서 그리거나 한 번 누르세요' : ' — 모서리에서 반대쪽 모서리까지 끌어서 그리거나 한 번 누르세요');
+  $('#mp-pick').innerHTML = pickIt ? `<div class="pickbar"><b>'${esc(pickIt.name)} · ${esc(pickIt.place || '')}'${pmsg}</b>
+    <span class="pkseg" role="group" aria-label="표시 방식"><button class="${pm === 'pt' ? 'on' : ''}" data-pkm="pt">📍 점</button><button class="${pm === 'shape' ? 'on' : ''}" data-pkm="shape">🔷 설비 모양</button></span>
+    ${pm === 'shape' ? `<select id="pk-kind" class="pksel" aria-label="설비 모양">${Object.entries(EQK).map(([k, v]) => `<option value="${k}" ${k === pkd ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
+      ${hasG ? '<button class="btn sm" id="pk-rot" title="90° 돌리기">⟳ 90°</button>' : ''}<button class="btn sm pksnap ${S.pickSnap === false ? '' : 'on'}" id="pk-snap" title="방향을 가로·세로에 가까우면 반듯하게 맞춥니다">${S.pickSnap === false ? '직각 끔' : '📐 직각'}</button>` : ''}
+    ${S.pick.ll ? '<button class="btn sm acc" id="pk-ok">여기로 지정</button>' : ''}<button class="btn sm" id="pk-x">취소</button></div>` : '';
+  $$('[data-pkm]').forEach((b) => b.onclick = () => { const m = b.dataset.pkm; if (m === S.pick.mode) return; S.pick.mode = m; if (m === 'pt' && S.pick.ll) delete S.pick.ll.g; if (m === 'shape') S.pick.ll = null; renderMap(); });
+  const kk = $('#pk-kind'); if (kk) kk.onchange = () => { S.pick.kind = kk.value; if (S.pick.ll && S.pick.ll.g) S.pick.ll.g.k = kk.value; renderMap(); };
+  const pr = $('#pk-rot'); if (pr) pr.onclick = () => { const g = S.pick.ll.g; g.r = ((g.r || 0) + 90) % 360; renderMap(); };
+  const sn = $('#pk-snap'); if (sn) sn.onclick = () => { S.pickSnap = S.pickSnap === false; renderMap(); };
   const pk = $('#pk-x'); if (pk) pk.onclick = () => { S.pick = null; renderMap(); };
   const po = $('#pk-ok'); if (po) po.onclick = savePick;
   drawMap();
@@ -647,9 +754,13 @@ async function drawMap() {
   if (!M.map) {
     M.map = L.map('eqmap', { crs: L.CRS.Simple, attributionControl: false, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90, minZoom: -6, maxZoom: 3 });
     M.layer = L.layerGroup().addTo(M.map);
-    M.map.on('click', (e) => { if (!S.pick) return; const q = PLAN[S.area]; const x = Math.round(e.latlng.lng), y = Math.round(q.H - e.latlng.lat); if (x < 0 || y < 0 || x > q.W || y > q.H) return; S.pick.ll = { a: S.area, x, y }; renderMap(); });
+    eqDragInit(L);
+    M.map.on('click', (e) => { if (!S.pick || S.pick.mode === 'shape') return; const q = PLAN[S.area]; const x = Math.round(e.latlng.lng), y = Math.round(q.H - e.latlng.lat); if (x < 0 || y < 0 || x > q.W || y > q.H) return; S.pick.ll = { a: S.area, x, y }; renderMap(); });
   }
   setTimeout(() => M.map.invalidateSize(), 0);
+  const drawing = !!(S.pick && S.pick.mode === 'shape' && !(S.pick.ll && S.pick.ll.g));
+  if (drawing) { M.map.dragging.disable(); M.map.doubleClickZoom.disable(); } else { M.map.dragging.enable(); M.map.doubleClickZoom.enable(); }
+  $('#eqmap').classList.toggle('drawing', drawing);
   if (M.area !== p.key) {
     if (M.overlay) M.map.removeLayer(M.overlay);
     const b = [[0, 0], [p.H, p.W]];
@@ -661,24 +772,30 @@ async function drawMap() {
   const gear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>';
   S.items.filter((x) => x.loc && x.loc.a === p.key && !(S.pick && S.pick.id === x.id)).forEach((x) => {
     const st = status(x);
-    const m = L.marker(toLL(p, x.loc.x, x.loc.y), { icon: L.divIcon({ className: 'eqpin' + (M.sel === x.id ? ' sel' : ''), html: `<span class="s-${st.k}">${gear}</span>`, iconSize: [30, 30], iconAnchor: [4, 34] }), riseOnHover: true });
+    const tt = `<b>${esc(x.name)}</b> · ${esc(x.place || '')}<br>${esc(st.t)}${st.d != null ? ' · ' + dlabel(st.d) : ''}`;
+    if (x.loc.g) { const sg = L.featureGroup(eqShape(L, p, x.loc.g, ST_COL[st.k] || '#6b7280', M.sel === x.id)); sg.on('click', () => { if (S.pick) return; openItem(x.id); }); sg.bindTooltip(tt, { className: 'eqtt', sticky: true }); sg.addTo(M.layer); }
+    const m = L.marker(toLL(p, x.loc.x, x.loc.y), { icon: L.divIcon({ className: 'eqpin' + (M.sel === x.id ? ' sel' : '') + (x.loc.g ? ' sm' : ''), html: `<span class="s-${st.k}">${gear}</span>`, iconSize: [30, 30], iconAnchor: x.loc.g ? [4, 28] : [4, 34] }), riseOnHover: true });
     m.bindTooltip(`<b>${esc(x.name)}</b> · ${esc(x.place || '')}<br>${esc(st.t)}${st.d != null ? ' · ' + dlabel(st.d) : ''}`, { className: 'eqtt', direction: 'top', offset: [12, -30] });
     m.on('click', () => { if (S.pick) return; openItem(x.id); });
     m.addTo(M.layer);
   });
+  M.ghost = null;
+  if (S.pick && S.pick.ll && S.pick.ll.a === p.key && S.pick.ll.g) { eqEditShape(L, p); return; }
   if (S.pick && S.pick.ll && S.pick.ll.a === p.key) L.marker(toLL(p, S.pick.ll.x, S.pick.ll.y), { icon: L.divIcon({ className: 'eqpin ghost', html: `<span>${gear}</span>`, iconSize: [30, 30], iconAnchor: [4, 34] }) }).addTo(M.layer);
 }
 function setArea(k) { S.area = k; try { localStorage.setItem('eq-area', k); } catch (e) {} if (S.pick) S.pick.ll = null; renderMap(); }
-function startPick(id) { const it = S.items.find((x) => x.id === id); if (!it) return; S.pick = { id }; if (it.loc && PLAN[it.loc.a]) S.area = it.loc.a; setView('map'); toast('도면을 확대해 설비 위치를 눌러 주세요', 3000); }
+function startPick(id) { const it = S.items.find((x) => x.id === id); if (!it) return; const g0 = it.loc && it.loc.g;
+  S.pick = { id, mode: g0 || EQK[eqKindOf(it)].line ? 'shape' : 'pt', kind: g0 ? g0.k : eqKindOf(it) }; if (g0 && PLAN[it.loc.a]) S.pick.ll = JSON.parse(JSON.stringify(it.loc)); if (it.loc && PLAN[it.loc.a]) S.area = it.loc.a; setView('map'); toast('도면을 확대해 설비 위치를 눌러 주세요', 3000); }
 async function savePick() {
   const it = S.items.find((x) => x.id === S.pick.id); if (!it || !S.pick.ll) return;
   const ll = S.pick.ll; S.pick = null;
-  if (await saveItem(Object.assign({}, it, { loc: ll }), '도면 위치 지정', PLAN[ll.a].label)) toast(`${PLAN[ll.a].label}에 위치를 지정했습니다`);
+  if (ll.g) { const g = ll.g; ll.x = Math.round(g.cx); ll.y = Math.round(g.cy); ['cx', 'cy', 'l', 'w'].forEach((k) => g[k] = Math.round(g[k])); g.r = Math.round(g.r || 0) % 360; }
+  if (await saveItem(Object.assign({}, it, { loc: ll }), '도면 위치 지정', PLAN[ll.a].label + (ll.g ? ' · ' + EQK[ll.g.k].n + ' 모양' : ''))) toast(`${PLAN[ll.a].label}에 위치를 지정했습니다`);
   renderMap();
 }
 function showOnMap(id) {
   const it = S.items.find((x) => x.id === id); if (!it || !it.loc) return; S.area = it.loc.a; M.sel = id; setView('map');
-  setTimeout(() => { const p = PLAN[it.loc.a]; if (M.map && p) M.map.setView(toLL(p, it.loc.x, it.loc.y), Math.min(M.map.getMaxZoom(), M.map.getZoom() + 2)); setTimeout(() => { M.sel = null; }, 4000); }, 250);
+  setTimeout(() => { const p = PLAN[it.loc.a]; if (M.map && p) { const g = it.loc.g; if (g) { const e = Math.max(g.l, g.w) * 0.9; M.map.fitBounds([toLL(p, g.cx - e, g.cy - e), toLL(p, g.cx + e, g.cy + e)], { maxZoom: M.map.getMaxZoom() }); } else M.map.setView(toLL(p, it.loc.x, it.loc.y), Math.min(M.map.getMaxZoom(), M.map.getZoom() + 2)); } setTimeout(() => { M.sel = null; }, 4000); }, 250);
 }
 
 /* ===== 검사 일정 ===== */
