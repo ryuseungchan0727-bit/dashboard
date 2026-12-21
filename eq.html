@@ -271,6 +271,7 @@ input.inp.search{flex:1;min-width:180px}
 #eqtip{position:fixed;z-index:3000;background:var(--navy,#1b1a16);color:#fff;font-size:12px;padding:6px 9px;border-radius:7px;pointer-events:none;max-width:280px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 @media (max-width:900px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}.meters .meter:last-child{grid-column:1/-1}}
 @media (max-width:720px){.kchips{flex-wrap:nowrap;overflow-x:auto;margin-left:-14px;margin-right:-14px;padding:0 14px 4px;scrollbar-width:none}.kchips::-webkit-scrollbar{display:none}.kchip{flex:none}.grpbar .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.grpbar .seg::-webkit-scrollbar{display:none}.grpbar .seg button{flex:none}.ghead{grid-template-columns:1fr auto;gap:6px}.ghead .sbar{grid-column:1/-1;grid-row:2}.hrow{grid-template-columns:96px minmax(0,1fr) 30px}.mchart{height:160px;gap:2px}.mcol .ml{font-size:10px}.donut{justify-content:center}}
+.tag.nodoc{color:#8a5a00;background:#fff6e0;border-color:#f0d9a6}
 </style></head>
 <body>
 <div class="login" id="login" hidden>
@@ -553,7 +554,7 @@ function goList(f) { S.f = Object.assign({ cat: '', insp: '', st: '', q: '', pla
 function renderDash() {
   const it = S.items, insp = it.filter((x) => x.insp), sts = insp.map(status);
   const cnt = (k) => sts.filter((s) => s.k === k).length;
-  const noDoc = it.filter((x) => (x.cat === 'sa' || x.cat === 'ac') && !filesOf(x.id, 'doc').length).length;
+  const noDoc = it.filter((x) => !filesOf(x.id, 'doc').length).length;
   const issues = it.reduce((a, x) => a + openIssues(x), 0);
   const firstN = insp.filter((x) => !x.validTo).length;
   const F = [
@@ -562,7 +563,7 @@ function renderDash() {
     ['d90', '90일 이내', cnt('d90'), '신청 준비', '#a17c00', { st: 'd90' }],
     ['first', '최초 검사 대상', firstN, '합격 이력 없음', '#6a43c7', { st: 'firstall' }],
     ['iss', '지적사항 미조치', issues, '검사 이력에서 조치', '#c8321f', { st: 'issue' }],
-    ['doc', '증명서 미첨부', noDoc, '인증서·신고증명서', '#7f7a6e', { st: 'nodoc' }],
+    ['doc', '증명서 미첨부', noDoc, '증명서 칸이 비어 있는 설비', '#7f7a6e', { st: 'nodoc' }],
   ];
   const up = insp.map((x) => ({ x, s: status(x) })).filter((o) => o.s.d != null).sort((a, b) => a.s.d - b.s.d).slice(0, 8);
   const firsts = insp.filter((x) => !x.validTo && !x.firstDue);
@@ -624,7 +625,7 @@ function analytics(it, insp) {
   const pl = Object.entries(P).sort((a, b) => b[1] - a[1]).slice(0, 8); const pmax = Math.max(1, ...pl.map((e) => e[1]));
   const placeRows = pl.map(([k, n]) => `<button class="hrow" ${k !== '장소 미입력' ? `data-f='${JSON.stringify({ place: k })}'` : ''}><span class="hl" title="${esc(k)}">${esc(k)}</span><span class="ht"><span class="hseg" style="width:${n / pmax * 100}%"><span style="flex:1;background:var(--accent)" data-tip="${esc(k)} ${n}대"></span></span></span><b>${n}</b></button>`).join('');
   // 4) 관리 지표
-  const req = it.filter((x) => x.cat === 'sa' || x.cat === 'ac');
+  const req = it; // 구분(안전인증·자율안전확인·기타)과 관계없이 증명서 칸 기준
   const pct = (a, b) => b ? Math.round(a / b * 100) : null;
   const hist = it.flatMap((x) => (x.history || []).filter((h) => h.issue)); const fixed = hist.filter((h) => h.fixed).length;
   const KPI = [
@@ -669,7 +670,7 @@ function applyFilter(list) {
     if (f.st) { const s = status(x);
       if (f.st === 'firstall') { if (!(x.insp && !x.validTo)) return false; }
       else if (f.st === 'issue') { if (!openIssues(x)) return false; }
-      else if (f.st === 'nodoc') { if (!((x.cat === 'sa' || x.cat === 'ac') && !filesOf(x.id, 'doc').length)) return false; }
+      else if (f.st === 'nodoc') { if (filesOf(x.id, 'doc').length) return false; }
       else if (s.k !== f.st) return false; }
     if (q) { const h = [x.name, x.place, x.use, x.model, x.certNo, x.maker, x.passNo, x.note, x.team].join(' ').toLowerCase(); if (!h.includes(q)) return false; }
     return true;
@@ -740,7 +741,7 @@ function cardHTML(x) {
   return `<button class="ecard" data-id="${x.id}"><div class="ph" ${th ? `style="background-image:url('${th}')"` : ''}>${th ? '' : ICON.gear}${chip(st)}${np + nd ? `<span class="cnt">사진 ${np} · 서류 ${nd}</span>` : ''}</div>
     <div class="eb"><div class="et">${esc(x.name)}${x.qty ? ` <span class="muted small" style="font-weight:500">${esc(x.qty)}</span>` : ''}</div>
       <div class="es">${esc(x.place || '-')}${x.use ? ' · ' + esc(x.use) : ''}</div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="tag ${x.cat}">${CAT[x.cat] || '기타'}</span>${x.insp ? '<span class="tag">안전검사</span>' : ''}${iss ? `<span class="tag" style="color:var(--red);border-color:#f2b8ad">지적 ${iss}</span>` : ''}${(x.cat === 'sa' || x.cat === 'ac') && !nd ? '<span class="tag etc">증명서 없음</span>' : ''}</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="tag ${x.cat}">${CAT[x.cat] || '기타'}</span>${x.insp ? '<span class="tag">안전검사</span>' : ''}${iss ? `<span class="tag" style="color:var(--red);border-color:#f2b8ad">지적 ${iss}</span>` : ''}${!nd ? '<span class="tag nodoc">증명서 없음</span>' : ''}</div>
       <div class="ef"><span class="muted">${x.insp ? (x.validTo ? '유효기간 ' + fdate(x.validTo) : x.firstDue ? '최초 검사 기한 ' + fdate(x.firstDue) : '최초 검사 기한 미입력') : esc(x.certNo || x.model || '')}</span><span class="dd">${st.d != null ? dlabel(st.d) : ''}</span></div></div></button>`;
 }
 
