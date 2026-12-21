@@ -216,6 +216,14 @@ input.inp.search{flex:1;min-width:180px}
   .sec>h4{flex-wrap:wrap}
 }
 @media print{.top,.tabs,.filters,.btn{display:none!important}main{padding:0}.card,.ecard{box-shadow:none}}
+.pp-eq{margin-top:10px;display:grid;gap:8px}
+.pp-btns{display:flex;gap:6px;flex-wrap:wrap}.pp-btns .btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.pp-drop{border:1.5px dashed var(--line-2);border-radius:10px;padding:11px 14px;font-size:12.5px;color:var(--muted);background:var(--surface-2);cursor:text;outline:none;transition:border-color .15s,background .15s;line-height:1.7}
+.pp-drop b{color:var(--ink)}.pp-drop.sel{border-color:var(--line-2)}
+.pp-drop:focus,.pp-drop.over{border-color:var(--accent);background:var(--accent-soft);color:var(--ink-2)}
+.pp-drop.flash{border-color:#2e7d32;background:#e8f5e9}
+.pp-drop kbd{font-family:inherit;font-size:11px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--surface);color:var(--ink-2)}
+@media (max-width:720px){.pp-btns .btn{flex:1 1 auto;justify-content:center}}
 </style></head>
 <body>
 <div class="login" id="login" hidden>
@@ -711,7 +719,7 @@ function openItem(id) {
     $('#it-body', w).innerHTML = mh(esc(it.name) + (it.qty ? ` <span class="muted" style="font-size:14px;font-weight:500">${esc(it.qty)}</span>` : ''), `<span class="tag ${it.cat}">${CAT_FULL[it.cat] || '기타'}</span>${it.insp ? '<span class="tag">안전검사 대상</span>' : ''}${chip(st)}<span>${esc(it.place || '')}</span>`) + `
     <div class="mb">
       <div class="sec"><h4>설비 사진 <span class="muted small" style="font-weight:400">${photos.length}장</span></h4>
-        <div class="gal">${gal(photos, 'photo')}${canEdit() ? `<label class="add">${ICON.plus}사진 추가<input type="file" accept="image/*" multiple hidden data-up="photo"></label>` : ''}${!photos.length && !canEdit() ? '<span class="muted small">사진 없음</span>' : ''}</div></div>
+        <div class="gal">${gal(photos, 'photo')}${canEdit() ? `<label class="add">${ICON.plus}사진 추가<input type="file" accept="image/*" multiple hidden data-up="photo"></label>` : ''}${!photos.length && !canEdit() ? '<span class="muted small">사진 없음</span>' : ''}</div>${canEdit() ? ppTools('photo') : ''}</div>
       <div class="sec"><h4>안전검사</h4>
         ${it.insp ? `<div class="ibox"><div><span>최근 합격일</span><b>${fdate(it.lastPass)}</b></div><div><span>합격번호</span><b class="mono" style="font-size:13px">${esc(it.passNo || '-')}</b></div>
           <div><span>${it.validTo ? '유효기간(다음 검사)' : '최초 검사 기한'}</span><b>${fdate(it.validTo || it.firstDue)}</b></div><div><span>신청 기한</span><b>${(it.validTo || it.firstDue) ? fdate(addD(it.validTo || it.firstDue, -30)) + ' <small class="mono" style="font-size:12px;color:var(--muted)">' + dlabel(st.d) + '</small>' : '-'}</b></div></div>`
@@ -725,7 +733,7 @@ function openItem(id) {
         <div style="grid-column:1/-1"><dt>도면 위치</dt><dd>${it.loc && PLAN[it.loc.a] ? `${esc(PLAN[it.loc.a].label)} <button class="btn sm" id="it-map" style="margin-left:6px">도면에서 보기</button>` : '<span class="muted">미지정</span>'}${canEdit() ? ` <button class="btn sm ghost" id="it-pick">${it.loc ? '위치 다시 지정' : '도면에 위치 지정'}</button>` : ''}</dd></div>
         <div style="grid-column:1/-1"><dt>비고</dt><dd>${esc(it.note || '-')}</dd></div></dl></div>
       <div class="sec"><h4>증명서·명판 <span class="muted small" style="font-weight:400">안전인증서, 자율안전확인 신고증명서, 안전검사 합격증명서 등</span></h4>
-        <div class="gal">${gal(docs, 'doc')}${canEdit() ? `<label class="add">${ICON.up}사진·PDF<br>올리기<input type="file" accept="image/*,application/pdf" multiple hidden data-up="doc"></label>` : ''}${!docs.length && !canEdit() ? '<span class="muted small">첨부 없음</span>' : ''}</div></div>
+        <div class="gal">${gal(docs, 'doc')}${canEdit() ? `<label class="add">${ICON.up}사진·PDF<br>올리기<input type="file" accept="image/*,application/pdf" multiple hidden data-up="doc"></label>` : ''}${!docs.length && !canEdit() ? '<span class="muted small">첨부 없음</span>' : ''}</div>${canEdit() ? ppTools('doc') : ''}</div>
       <div class="sec"><h4>검사 이력·지적사항 ${canEdit() ? `<button class="btn sm" id="h-add">${ICON.plus}검사 결과 등록</button>` : ''}</h4>
         ${hist.length ? `<table class="htable"><thead><tr><th>검사일</th><th>결과</th><th class="hide-m">합격번호</th><th>지적사항</th><th>조치</th>${canEdit() ? '<th></th>' : ''}</tr></thead><tbody>${hist.map((h) => `<tr><td>${fdate(h.date)}${h.kind ? `<div class="small muted">${esc(h.kind)}</div>` : ''}</td><td>${esc(h.result || '')}</td><td class="hide-m mono small">${esc(h.no || '')}</td><td>${esc(h.issue || '-')}${h.org ? `<div class="small muted">${esc(h.org)}</div>` : ''}</td><td>${h.issue ? (h.fixed ? `<span class="chip s-ok">조치 ${fdate(h.fixed)}</span>` : `<span class="chip s-over">미조치</span>`) : '-'}</td>${canEdit() ? `<td style="white-space:nowrap"><button class="btn sm ghost" data-he="${h.id}">수정</button>${isAdmin() ? `<button class="btn sm ghost" data-hd="${h.id}" style="color:var(--red)">삭제</button>` : ''}</td>` : ''}</tr>`).join('')}</tbody></table>` : '<p class="muted small" style="margin:0">등록된 검사 이력이 없습니다. 검사를 받으면 결과를 등록하세요 — 합격으로 등록하면 유효기간이 자동으로 2년 뒤로 갱신됩니다.</p>'}
       </div>
@@ -736,6 +744,7 @@ function openItem(id) {
     $$('[data-del]', w).forEach((b) => b.onclick = async (e) => { e.stopPropagation(); const f = S.files.find((z) => z.id === b.dataset.del); if (!f) return; const r = await askReason('파일 삭제', `'${f.name}' 파일을 삭제합니다.`); if (!r) return;
       await store.trash({ at: nowISO(), by: S.me.name, kind: 'file', reason: r, title: it.name + ' · ' + (f.name || ''), data: f }); await store.delFileMeta(f.id); await log('파일 삭제', it, (f.name || '') + ' · 사유: ' + r); toast('삭제했습니다 (보관함 30일)'); });
     $$('[data-up]', w).forEach((inp) => inp.onchange = async () => { const fs = Array.from(inp.files || []); inp.value = ''; if (fs.length) await uploadFiles(it, fs, inp.dataset.up); });
+    ppBindEq(w, it);
     const ha = $('#h-add', w); if (ha) ha.onclick = () => editHist(it, null);
     $$('[data-he]', w).forEach((b) => b.onclick = () => editHist(it, (it.history || []).find((h) => h.id === b.dataset.he)));
     $$('[data-hd]', w).forEach((b) => b.onclick = async () => { const h = (it.history || []).find((z) => z.id === b.dataset.hd); const r = await askReason('검사 이력 삭제', `${fdate(h.date)} ${h.result || ''} 이력을 삭제합니다.`); if (!r) return;
@@ -750,6 +759,54 @@ function openItem(id) {
   w._draw = draw; draw(); OPEN.add(w);
   const oc = w.close; w.close = () => { OPEN.delete(w); oc(); };
 }
+/* ===== 사진 붙여넣기(Ctrl+V) · 끌어다 놓기 · 화면 캡처 · 카메라 — 위험성평가와 같은 방식 ===== */
+const CAN_SCREEN = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+const PP_EQ = { kind: 'photo', it: null, w: null };
+function ppTools(kind) {
+  const ic = { cam: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+    file: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 16-5-5-8 8.5"/></svg>',
+    scr: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>' };
+  const acc = kind === 'doc' ? 'image/*,application/pdf' : 'image/*';
+  return `<div class="pp-eq" data-ppk="${kind}">
+    <div class="pp-btns"><label class="btn sm"><input type="file" accept="image/*" capture="environment" hidden data-up="${kind}">${ic.cam}카메라 촬영</label>
+      <label class="btn sm"><input type="file" accept="${acc}" multiple hidden data-up="${kind}">${ic.file}${kind === 'doc' ? '파일 선택' : '사진 선택'}</label>
+      ${CAN_SCREEN ? `<button type="button" class="btn sm" data-ppscr="${kind}" title="열려 있는 창이나 화면을 골라 그대로 찍습니다">${ic.scr}화면 캡처</button>` : ''}</div>
+    <div class="pp-drop" tabindex="0" role="button" data-ppd="${kind}" aria-label="캡처 이미지 붙여넣기" ${CAN_SCREEN ? '' : 'contenteditable="true" inputmode="none" spellcheck="false"'}>${CAN_SCREEN ? '<b>캡처 붙여넣기</b> · <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 원하는 부분을 캡처한 뒤 <kbd>Ctrl</kbd>+<kbd>V</kbd> · 파일을 여기로 끌어다 놓아도 됩니다' : '여기를 길게 눌러 <b>붙여넣기</b>하면 캡처한 이미지가 들어갑니다'}</div></div>`;
+}
+async function screenGrab() {
+  const st = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+  try {
+    const v = document.createElement('video'); v.srcObject = st; v.muted = true; v.playsInline = true; await v.play(); await new Promise((r) => setTimeout(r, 350));
+    const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
+    return await new Promise((r) => c.toBlob((b) => r(new File([b], 'capture.png', { type: 'image/png' })), 'image/png'));
+  } finally { st.getTracks().forEach((t) => t.stop()); }
+}
+function ppName(f, i) { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return (f.name && f.name !== 'image.png') ? f.name : `캡처_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}${i ? '_' + i : ''}.png`; }
+function ppFiles(list, kind) { return Array.from(list || []).filter((f) => /^image\//.test(f.type) || (kind === 'doc' && /pdf/.test(f.type))).map((f, i) => (f.name && f.name !== 'image.png') ? f : new File([f], ppName(f, i), { type: f.type || 'image/png' })); }
+function ppFlash(w, kind) { const dz = w.querySelector(`[data-ppd="${kind}"]`); if (dz) { dz.classList.add('flash'); setTimeout(() => dz.classList.remove('flash'), 600); } }
+function ppBindEq(w, it) {
+  PP_EQ.it = it; PP_EQ.w = w;
+  $$('.pp-eq', w).forEach((box) => {
+    const kind = box.dataset.ppk, dz = box.querySelector('.pp-drop'), sec = box.closest('.sec');
+    const pick = () => { PP_EQ.kind = kind; $$('.pp-drop', w).forEach((d) => d.classList.toggle('sel', d === dz)); };
+    box.addEventListener('pointerdown', pick, true); dz.onfocus = pick; dz.onclick = () => dz.focus();
+    dz.addEventListener('beforeinput', (e) => { if (e.inputType !== 'insertFromPaste') e.preventDefault(); }); dz.addEventListener('drop', (e) => e.preventDefault());
+    const tgt = sec || box;
+    tgt.ondragover = (e) => { if (!e.dataTransfer || ![...(e.dataTransfer.types || [])].includes('Files')) return; e.preventDefault(); dz.classList.add('over'); };
+    tgt.ondragleave = (e) => { if (!tgt.contains(e.relatedTarget)) dz.classList.remove('over'); };
+    tgt.ondrop = async (e) => { if (!e.dataTransfer || !e.dataTransfer.files.length) return; e.preventDefault(); dz.classList.remove('over'); const fs = ppFiles(e.dataTransfer.files, kind); if (!fs.length) return toast(kind === 'doc' ? '사진이나 PDF만 올릴 수 있습니다' : '사진 파일만 올릴 수 있습니다'); await uploadFiles(it, fs, kind); };
+    const sc = box.querySelector('[data-ppscr]'); if (sc) sc.onclick = async () => { pick(); try { const f = await screenGrab(); await uploadFiles(it, [new File([f], ppName({}, 0), { type: 'image/png' })], kind); } catch (e) { if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') toast('화면 캡처를 할 수 없습니다: ' + e.message); } };
+  });
+  const cur = w.querySelector(`[data-ppd="${PP_EQ.kind}"]`) || w.querySelector('[data-ppd]'); if (cur) cur.classList.add('sel');
+}
+document.addEventListener('paste', async (e) => {
+  const w = PP_EQ.w; if (!w || !document.body.contains(w) || !w.querySelector('.pp-eq') || !canEdit()) return;
+  const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') && !(e.clipboardData && [...e.clipboardData.items].some((i) => i.kind === 'file'))) return;
+  const raw = [...((e.clipboardData && e.clipboardData.items) || [])].filter((i) => i.kind === 'file').map((i) => i.getAsFile()).filter(Boolean);
+  const kind = w.querySelector(`[data-ppd="${PP_EQ.kind}"]`) ? PP_EQ.kind : 'photo';
+  const fs = ppFiles(raw, kind); if (!fs.length) return;
+  e.preventDefault(); ppFlash(w, kind); await uploadFiles(PP_EQ.it, fs, kind);
+});
 const OPEN = new Set();
 function redrawOpen() { OPEN.forEach((w) => { if (document.body.contains(w)) w._draw(); else OPEN.delete(w); }); }
 async function uploadFiles(it, fs, kind) {
