@@ -271,6 +271,8 @@ input.inp.search{flex:1;min-width:180px}
 #eqtip{position:fixed;z-index:3000;background:var(--navy,#1b1a16);color:#fff;font-size:12px;padding:6px 9px;border-radius:7px;pointer-events:none;max-width:280px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 @media (max-width:900px){.meters{grid-template-columns:repeat(2,minmax(0,1fr))}.meters .meter:last-child{grid-column:1/-1}}
 @media (max-width:720px){.kchips{flex-wrap:nowrap;overflow-x:auto;margin-left:-14px;margin-right:-14px;padding:0 14px 4px;scrollbar-width:none}.kchips::-webkit-scrollbar{display:none}.kchip{flex:none}.grpbar .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.grpbar .seg::-webkit-scrollbar{display:none}.grpbar .seg button{flex:none}.ghead{grid-template-columns:1fr auto;gap:6px}.ghead .sbar{grid-column:1/-1;grid-row:2}.hrow{grid-template-columns:96px minmax(0,1fr) 30px}.mchart{height:160px;gap:2px}.mcol .ml{font-size:10px}.donut{justify-content:center}}
+.gk.xl{background:#7f7a6e!important;color:#fff!important}
+.docwarn{font-size:12.5px;color:#8a5a00;background:#fff6e0;border:1px solid #f0d9a6;border-radius:9px;padding:8px 11px;margin:0 0 10px}
 </style></head>
 <body>
 <div class="login" id="login" hidden>
@@ -489,6 +491,9 @@ const store = DEMO ? DemoStore() : FirebaseStore();
 const S = { me: null, items: [], files: [], logs: [], trash: [], view: 'dash', f: { cat: '', insp: '', st: '', q: '', place: '', kind: '', team: '', due: '' }, unsub: [], grp: (() => { try { return localStorage.getItem('eq-grp') || 'kind'; } catch (e) { return 'kind'; } })(), fold: {} };
 const isAdmin = () => S.me && S.me.role === 'admin';
 const canEdit = () => S.me && (S.me.role === 'admin' || S.me.role === 'supervisor');
+// 엑셀 가져오기로 들어온 이미지(증명서·명판_…)는 '첨부'로 세지 않음 → 대시보드에서 직접 올린 서류만 인정
+const isXl = (f) => f.src === 'xlsx' || (f.label === '증명서·명판' && /^증명서·명판_/.test(f.name || ''));
+const certN = (id) => S.files.filter((f) => f.itemId === id && f.kind === 'doc' && !isXl(f)).length;
 const filesOf = (id, kind) => S.files.filter((f) => f.itemId === id && (!kind || f.kind === kind)).sort((a, b) => (a.at || '').localeCompare(b.at || ''));
 const thumbOf = (id) => { const p = filesOf(id, 'photo').find((f) => f.thumb); return p ? p.thumb : ''; };
 const nowISO = () => new Date().toISOString();
@@ -553,7 +558,7 @@ function goList(f) { S.f = Object.assign({ cat: '', insp: '', st: '', q: '', pla
 function renderDash() {
   const it = S.items, insp = it.filter((x) => x.insp), sts = insp.map(status);
   const cnt = (k) => sts.filter((s) => s.k === k).length;
-  const noDoc = it.filter((x) => (x.cat === 'sa' || x.cat === 'ac') && !filesOf(x.id, 'doc').length).length;
+  const noDoc = it.filter((x) => (x.cat === 'sa' || x.cat === 'ac') && !certN(x.id)).length;
   const issues = it.reduce((a, x) => a + openIssues(x), 0);
   const firstN = insp.filter((x) => !x.validTo).length;
   const F = [
@@ -628,7 +633,7 @@ function analytics(it, insp) {
   const pct = (a, b) => b ? Math.round(a / b * 100) : null;
   const hist = it.flatMap((x) => (x.history || []).filter((h) => h.issue)); const fixed = hist.filter((h) => h.fixed).length;
   const KPI = [
-    ['증명서 첨부', pct(req.filter((x) => filesOf(x.id, 'doc').length).length, req.length), `${req.filter((x) => filesOf(x.id, 'doc').length).length}/${req.length}대`, { st: 'nodoc' }],
+    ['증명서 첨부', pct(req.filter((x) => certN(x.id)).length, req.length), `직접 올림 ${req.filter((x) => certN(x.id)).length}/${req.length}대`, { st: 'nodoc' }],
     ['설비 사진', pct(it.filter((x) => filesOf(x.id, 'photo').length).length, it.length), `${it.filter((x) => filesOf(x.id, 'photo').length).length}/${it.length}대`, null],
     ['도면 위치 지정', pct(it.filter((x) => x.loc && PLAN[x.loc.a]).length, it.length), `${it.filter((x) => x.loc && PLAN[x.loc.a]).length}/${it.length}대`, null],
     ['검사 기한 관리', pct(insp.filter((x) => due(x)).length, insp.length), `기한 입력 ${insp.filter((x) => due(x)).length}/${insp.length}대`, { st: 'firstall' }],
@@ -669,7 +674,7 @@ function applyFilter(list) {
     if (f.st) { const s = status(x);
       if (f.st === 'firstall') { if (!(x.insp && !x.validTo)) return false; }
       else if (f.st === 'issue') { if (!openIssues(x)) return false; }
-      else if (f.st === 'nodoc') { if (!((x.cat === 'sa' || x.cat === 'ac') && !filesOf(x.id, 'doc').length)) return false; }
+      else if (f.st === 'nodoc') { if (!((x.cat === 'sa' || x.cat === 'ac') && !certN(x.id))) return false; }
       else if (s.k !== f.st) return false; }
     if (q) { const h = [x.name, x.place, x.use, x.model, x.certNo, x.maker, x.passNo, x.note, x.team].join(' ').toLowerCase(); if (!h.includes(q)) return false; }
     return true;
@@ -736,11 +741,11 @@ function listBody(list) {
       ${fold ? '' : `<div class="cards">${L2.map(cardHTML).join('')}</div>`}</section>`; }).join('');
 }
 function cardHTML(x) {
-  const st = status(x), th = thumbOf(x.id), np = filesOf(x.id, 'photo').length, nd = filesOf(x.id, 'doc').length, iss = openIssues(x);
+  const st = status(x), th = thumbOf(x.id), np = filesOf(x.id, 'photo').length, nd = filesOf(x.id, 'doc').length, nc = certN(x.id), iss = openIssues(x);
   return `<button class="ecard" data-id="${x.id}"><div class="ph" ${th ? `style="background-image:url('${th}')"` : ''}>${th ? '' : ICON.gear}${chip(st)}${np + nd ? `<span class="cnt">사진 ${np} · 서류 ${nd}</span>` : ''}</div>
     <div class="eb"><div class="et">${esc(x.name)}${x.qty ? ` <span class="muted small" style="font-weight:500">${esc(x.qty)}</span>` : ''}</div>
       <div class="es">${esc(x.place || '-')}${x.use ? ' · ' + esc(x.use) : ''}</div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="tag ${x.cat}">${CAT[x.cat] || '기타'}</span>${x.insp ? '<span class="tag">안전검사</span>' : ''}${iss ? `<span class="tag" style="color:var(--red);border-color:#f2b8ad">지적 ${iss}</span>` : ''}${(x.cat === 'sa' || x.cat === 'ac') && !nd ? '<span class="tag etc">증명서 없음</span>' : ''}</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap"><span class="tag ${x.cat}">${CAT[x.cat] || '기타'}</span>${x.insp ? '<span class="tag">안전검사</span>' : ''}${iss ? `<span class="tag" style="color:var(--red);border-color:#f2b8ad">지적 ${iss}</span>` : ''}${(x.cat === 'sa' || x.cat === 'ac') && !nc ? '<span class="tag etc">증명서 없음</span>' : ''}</div>
       <div class="ef"><span class="muted">${x.insp ? (x.validTo ? '유효기간 ' + fdate(x.validTo) : x.firstDue ? '최초 검사 기한 ' + fdate(x.firstDue) : '최초 검사 기한 미입력') : esc(x.certNo || x.model || '')}</span><span class="dd">${st.d != null ? dlabel(st.d) : ''}</span></div></div></button>`;
 }
 
@@ -959,7 +964,7 @@ function openItem(id) {
     const it = S.items.find((i) => i.id === id); if (!it) { w.close(); return; }
     const st = status(it), photos = filesOf(id, 'photo'), docs = filesOf(id, 'doc');
     const spec = [it.fluid && '유체 ' + it.fluid, it.cap && '용량 ' + it.cap, it.dp && '설계압력 ' + it.dp, it.op && '운전압력 ' + it.op].filter(Boolean).join(' · ');
-    const gal = (arr, kind) => arr.map((f) => `<div class="gi ${/pdf/.test(f.mime) ? 'pdf' : ''}" data-fid="${f.id}" ${f.thumb ? `style="background-image:url('${f.thumb}')"` : ''}>${/pdf/.test(f.mime) ? '<span style="font-size:20px">PDF</span><span class="small muted" style="padding:0 6px;text-align:center">' + esc(f.name) + '</span>' : ''}<span class="gk">${esc(f.label || (kind === 'doc' ? '서류' : '사진'))}</span>${isAdmin() ? `<button class="gdel" data-del="${f.id}" title="삭제">×</button>` : ''}</div>`).join('');
+    const gal = (arr, kind) => arr.map((f) => `<div class="gi ${/pdf/.test(f.mime) ? 'pdf' : ''}" data-fid="${f.id}" ${f.thumb ? `style="background-image:url('${f.thumb}')"` : ''}>${/pdf/.test(f.mime) ? '<span style="font-size:20px">PDF</span><span class="small muted" style="padding:0 6px;text-align:center">' + esc(f.name) + '</span>' : ''}<span class="gk ${kind === 'doc' && isXl(f) ? 'xl' : ''}">${kind === 'doc' && isXl(f) ? '엑셀 가져옴' : esc(f.label || (kind === 'doc' ? '서류' : '사진'))}</span>${isAdmin() ? `<button class="gdel" data-del="${f.id}" title="삭제">×</button>` : ''}</div>`).join('');
     const hist = (it.history || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     $('#it-body', w).innerHTML = mh(esc(it.name) + (it.qty ? ` <span class="muted" style="font-size:14px;font-weight:500">${esc(it.qty)}</span>` : ''), `<span class="tag ${it.cat}">${CAT_FULL[it.cat] || '기타'}</span>${it.insp ? '<span class="tag">안전검사 대상</span>' : ''}${chip(st)}<span>${esc(it.place || '')}</span>`) + `
     <div class="mb">
@@ -977,7 +982,7 @@ function openItem(id) {
         <div><dt>담당팀</dt><dd>${esc(it.team || '-')}</dd></div><div><dt>설치일</dt><dd>${fdate(it.installDate)}</dd></div>
         <div style="grid-column:1/-1"><dt>도면 위치</dt><dd>${it.loc && PLAN[it.loc.a] ? `${esc(PLAN[it.loc.a].label)} <button class="btn sm" id="it-map" style="margin-left:6px">도면에서 보기</button>` : '<span class="muted">미지정</span>'}${canEdit() ? ` <button class="btn sm ghost" id="it-pick">${it.loc ? '위치 다시 지정' : '도면에 위치 지정'}</button>` : ''}</dd></div>
         <div style="grid-column:1/-1"><dt>비고</dt><dd>${esc(it.note || '-')}</dd></div></dl></div>
-      <div class="sec"><h4>증명서·명판 <span class="muted small" style="font-weight:400">안전인증서, 자율안전확인 신고증명서, 안전검사 합격증명서 등</span></h4>
+      <div class="sec"><h4>증명서·명판 <span class="muted small" style="font-weight:400">안전인증서, 자율안전확인 신고증명서, 안전검사 합격증명서 등</span></h4>${(it.cat === 'sa' || it.cat === 'ac') && !certN(id) ? `<div class="docwarn">${docs.length ? '엑셀에서 가져온 이미지만 있어 <b>미첨부</b>로 집계됩니다. 증명서를 대시보드에서 직접 올려 주세요.' : '증명서가 아직 없습니다. 아래에서 올려 주세요.'}</div>` : ''}
         <div class="gal">${gal(docs, 'doc')}${canEdit() ? `<label class="add">${ICON.up}사진·PDF<br>올리기<input type="file" accept="image/*,application/pdf" multiple hidden data-up="doc"></label>` : ''}${!docs.length && !canEdit() ? '<span class="muted small">첨부 없음</span>' : ''}</div>${canEdit() ? ppTools('doc') : ''}</div>
       <div class="sec"><h4>검사 이력·지적사항 ${canEdit() ? `<button class="btn sm" id="h-add">${ICON.plus}검사 결과 등록</button>` : ''}</h4>
         ${hist.length ? `<table class="htable"><thead><tr><th>검사일</th><th>결과</th><th class="hide-m">합격번호</th><th>지적사항</th><th>조치</th>${canEdit() ? '<th></th>' : ''}</tr></thead><tbody>${hist.map((h) => `<tr><td>${fdate(h.date)}${h.kind ? `<div class="small muted">${esc(h.kind)}</div>` : ''}</td><td>${esc(h.result || '')}</td><td class="hide-m mono small">${esc(h.no || '')}</td><td>${esc(h.issue || '-')}${h.org ? `<div class="small muted">${esc(h.org)}</div>` : ''}</td><td>${h.issue ? (h.fixed ? `<span class="chip s-ok">조치 ${fdate(h.fixed)}</span>` : `<span class="chip s-over">미조치</span>`) : '-'}</td>${canEdit() ? `<td style="white-space:nowrap"><button class="btn sm ghost" data-he="${h.id}">수정</button>${isAdmin() ? `<button class="btn sm ghost" data-hd="${h.id}" style="color:var(--red)">삭제</button>` : ''}</td>` : ''}</tr>`).join('')}</tbody></table>` : '<p class="muted small" style="margin:0">등록된 검사 이력이 없습니다. 검사를 받으면 결과를 등록하세요 — 합격으로 등록하면 유효기간이 자동으로 2년 뒤로 갱신됩니다.</p>'}
@@ -1144,7 +1149,7 @@ async function exportXLSX(list, name) {
   const X = await needXLSX();
   const rows = list.map((x, i) => { const st = status(x); return { 번호: i + 1, 구분: CAT_FULL[x.cat] || '기타', 기계기구명: x.name, 설치장소: x.place, 용도: x.use, 형식번호: x.model, '인증·신고번호': x.certNo, 제조사: x.maker, 유체: x.fluid, 용량: x.cap, 설계압력: x.dp, 운전압력: x.op, 수량: x.qty, 담당팀: x.team,
     안전검사: x.insp ? '대상' : '비대상', 최근합격일: x.lastPass || '', 합격번호: x.passNo || '', 유효기간: x.validTo || '', 최초검사기한: x.firstDue || '', 신청기한: (x.validTo || x.firstDue) && x.insp ? addD(x.validTo || x.firstDue, -30) : '', 상태: st.t, 'D-day': st.d != null ? dlabel(st.d) : '',
-    지적사항미조치: openIssues(x) || '', 도면위치: x.loc && PLAN[x.loc.a] ? PLAN[x.loc.a].label : '', 사진수: filesOf(x.id, 'photo').length, 서류수: filesOf(x.id, 'doc').length, 비고: x.note }; });
+    지적사항미조치: openIssues(x) || '', 도면위치: x.loc && PLAN[x.loc.a] ? PLAN[x.loc.a].label : '', 사진수: filesOf(x.id, 'photo').length, 서류수: filesOf(x.id, 'doc').length, 증명서직접첨부: certN(x.id) ? 'O' : 'X', 비고: x.note }; });
   const ws = X.utils.json_to_sheet(rows); ws['!cols'] = Object.keys(rows[0] || { a: 1 }).map((k) => ({ wch: Math.max(8, Math.min(28, k.length * 2 + 4)) }));
   const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, '설비 현황');
   const hs = []; list.forEach((x) => (x.history || []).forEach((h) => hs.push({ 기계기구명: x.name, 설치장소: x.place, 검사일: h.date, 검사종류: h.kind, 결과: h.result, 합격번호: h.no, 검사기관: h.org, 지적사항: h.issue, 조치완료일: h.fixed, 조치내용: h.fixNote })));
@@ -1219,7 +1224,7 @@ function openImport() {
           const old = ex[r.key]; const keep = old ? { history: old.history && old.history.length ? old.history : r.history, team: old.team || '', installDate: old.installDate || '', cycle: old.cycle || 2, loc: old.loc || null } : {};
           const it = Object.assign({}, r, keep, { id: old ? old.id : uid(), updatedAt: nowISO(), updatedBy: S.me.name }); delete it.imgs; delete it.sheet; delete it.sheetIndex;
           await store.saveItem(it); step(`${it.name} 저장`);
-          if (!old) for (const m of r.imgs) { try { const p = await prepFile(m.blob, m.path.split('/').pop()); await store.addFile({ itemId: it.id, kind: m.kind, name: (m.kind === 'doc' ? '증명서·명판_' : '설비사진_') + it.name + '.jpg', mime: p.mime, size: p.data.length, thumb: p.thumb, label: m.kind === 'doc' ? '증명서·명판' : '사진', at: nowISO(), by: S.me.name }, p.data); } catch (er) { console.warn(er); } step(`${it.name} 그림 저장`); }
+          if (!old) for (const m of r.imgs) { try { const p = await prepFile(m.blob, m.path.split('/').pop()); await store.addFile({ itemId: it.id, kind: m.kind, name: (m.kind === 'doc' ? '증명서·명판_' : '설비사진_') + it.name + '.jpg', mime: p.mime, size: p.data.length, thumb: p.thumb, label: m.kind === 'doc' ? '증명서·명판' : '사진', src: 'xlsx', at: nowISO(), by: S.me.name }, p.data); } catch (er) { console.warn(er); } step(`${it.name} 그림 저장`); }
         }
         await log('엑셀 가져오기', null, `${f.name} · 신규 ${nNew}대 · 갱신 ${list.length - nNew}대 · 그림 ${nImg}장`);
         $('#im-s', w).textContent = '완료했습니다'; toast('엑셀 가져오기를 완료했습니다'); setTimeout(() => { w.close(); setView('dash'); }, 700);
