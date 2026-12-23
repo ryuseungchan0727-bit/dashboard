@@ -1454,6 +1454,10 @@ details.hmore[open] .chev{transform:rotate(-135deg)}
 .ed-lb{font-size:12.5px;font-weight:700}.ed-lb small{font-weight:400;color:var(--ink3);margin-left:4px}
 .ed-near{font-size:13px;background:#effaf3;border:1px solid #bfe5cc;border-radius:10px;padding:9px 11px}.ed-near b{color:#0a7a35}
 .ed-dash{grid-template-columns:1fr 1fr!important}.ed-dash button:last-child{grid-column:auto!important}
+.ed-box{display:flex;flex-direction:column;gap:8px;border:1px solid #bfe5cc;background:#f3fbf6;border-radius:12px;padding:10px}
+.ed-selx{height:36px;border:1px solid var(--line);border-radius:9px;padding:0 8px;font:inherit;font-size:13.5px;background:#fff}
+.ed-chips{display:flex;flex-wrap:wrap;gap:6px}.ed-chips label{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:13px;font-weight:600;cursor:pointer}.ed-chips label.on{background:#c8202f;border-color:#c8202f;color:#fff}.ed-chips input{display:none}
+.ed-sm{font-weight:400;color:var(--ink3);font-size:11px}
 .ed-stat{font-size:11.5px;color:var(--ink3);margin-top:auto}
 @media (max-width:900px){.ed-main{flex-direction:column}.ed-panel{width:auto;max-height:42vh;border-left:0;border-top:1px solid var(--line)}.ed-top b{width:100%}.ev-grid{grid-template-columns:1fr 1fr}.ev-mbox .mf{flex-wrap:wrap}.evc-h,.evc-r{grid-template-columns:1fr 1fr}.evc-h b:nth-child(n+3){display:none}.evc-mv{grid-column:1/-1;justify-content:flex-end}}
 @media (max-width:520px){.ev-grid{grid-template-columns:1fr}}
@@ -17532,7 +17536,9 @@ async function evRender(sh, opt) {
   const N = opt.net || evNet(f), cfg = evCfg(); const here = evPts(sh.here)[0]; if (!here) throw new Error('현재위치가 없습니다');
   const face = ((+sh.face || 0) % 360 + 360) % 360, rad = face * Math.PI / 180;
   const paths = opt.paths || evPathsWith(f, here, N);
-  const main = paths[0], alt = paths.slice(1, 3);
+  const autoMain = paths[0], exN = N.exits;
+  const main = sh.mainEx && exN[sh.mainEx] ? (paths.find((p) => p.id === sh.mainEx) || { id: sh.mainEx, path: [] }) : autoMain;
+  const alt = sh.altMode === 'manual' ? String(sh.altEx || '').split(',').filter((i) => exN[i] && (!main || i !== main.id)).map((i) => ({ id: i, path: [] })) : paths.filter((p) => !main || p.id !== main.id).slice(0, 2);
   // 보여줄 범위: 층 전체(기본) 또는 확대
   const [bx0, by0, bx1, by1] = evFloorBounds(f, N); const zoom = Math.max(1, +sh.zoom || 1);
   const rotP = (p) => { const c = Math.cos(-rad), s = Math.sin(-rad); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; };
@@ -17560,7 +17566,7 @@ async function evRender(sh, opt) {
     exSvg += evSignImg(s[0], s[1], gw, gh) + `<circle cx="${n[0]}" cy="${n[1]}" r="${cr}" fill="${isMain ? '#fff3f3' : '#fff'}" stroke="#ff0000" stroke-width="${Math.max(1.4, cr * (isMain ? 0.2 : 0.11))}"/><text x="${n[0]}" y="${n[1] + cr * 0.36}" text-anchor="middle" font-size="${cr * 1.05}" font-weight="800" fill="#ff0000">${evE(e.no)}</text>`; });
   const hp = S2(here);
   const hly = hp[1] - 33 < MB.y + 52 ? hp[1] + 36 : hp[1] - 33; const hereSvg = `${evHereIcon(hp[0], hp[1], 1.05)}<g transform="translate(${hp[0]},${hly})"><rect x="-37" y="-13" width="74" height="24" rx="12" fill="#1f5fd6"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">현재위치</text></g>`;
-  const mainEx = main ? N.exits[main.id] : null, altEx = alt.map((a) => N.exits[a.id]).filter(Boolean);
+  const mainEx = main ? N.exits[main.id] : null, altEx = alt.map((a) => N.exits[a.id]).filter(Boolean); const blk = String(sh.blockTxt || '').trim(), guide = String(sh.guideTxt || '').trim();
   const title = `${cfg.site} ${sh.b || ''} ${sh.place || ''}`.replace(/\s+/g, ' ').trim();
   const tri = (t, x, y, s) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="700" fill="#1b1b1b">${evE(t[0])}</text><text x="${x}" y="${y + s + 3}" font-size="10.5" fill="#444">${evE(t[1])}</text><text x="${x}" y="${y + s + 16}" font-size="10.5" fill="#1d5aa6">${evE(t[2])}</text>`;
   const ic = { 0: '<path d="M-3 -9 a3 3 0 1 0 0.1 0 M-3 -3 v9 M-3 6 l-4 8 M-3 6 l4 8 M-3 0 l-6 4 M-3 0 l6 -3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 -8 q4 4 0 8 M11 -11 q7 7 0 14" stroke="#ff7b7b" stroke-width="2" fill="none"/>', 1: '<rect x="-10" y="-10" width="20" height="20" rx="4" fill="#fff"/><circle r="6" fill="#d32f2f"/>', 2: '<circle cx="-2" cy="-10" r="3" fill="#fff"/><path d="M-2 -6 l-4 8 l5 4 M-6 2 l-5 8 M-2 -4 l6 3 M1 6 l6 6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M6 0 h8 M10 -4 l4 4 l-4 4" stroke="#7be29b" stroke-width="2.2" fill="none"/>', 3: '<path d="M-12 10 h6 v-6 h6 v-6 h6 v-6 h6" stroke="#fff" stroke-width="2.6" fill="none"/><circle cx="-2" cy="-9" r="2.6" fill="#fff"/>' };
@@ -17599,14 +17605,14 @@ async function evRender(sh, opt) {
   <g clip-path="url(#mbc)"><g transform="${tf}"><image x="0" y="0" width="${F.W}" height="${F.H}" href="${F.img}" xlink:href="${F.img}"/>${extraImg}</g>
     ${route}${net}${doors}${exSvg}${hereSvg}</g>
   <g transform="translate(${MB.x + 10},${MB.y + 8})"><rect width="232" height="30" rx="15" fill="#1f2430" fill-opacity=".88"/><path d="M18 21 l7 -12 l7 12 z" fill="#fff"/><text x="40" y="20" font-size="12" font-weight="700" fill="#fff">안내도 위쪽 = 지금 바라보는 방향</text></g>
-  <text x="${MB.x + MB.w - 10}" y="${MB.y + 28}" text-anchor="end" font-size="13" font-weight="800" fill="#1b1b1b">${evE(F.label)}</text>
+  <text x="${MB.x + MB.w - 10}" y="${MB.y + 28}" text-anchor="end" font-size="13" font-weight="800" fill="#1b1b1b">${evE(sh.mapLabel != null && sh.mapLabel !== '' ? sh.mapLabel : F.label)}</text>
   <rect x="${MB.x}" y="532" width="340" height="236" rx="12" fill="#fff" stroke="#0a8a3c" stroke-width="2.5"/>
   <text x="${MB.x + 18}" y="562" font-size="17" font-weight="800" fill="#0a7a35">현재 위치에서 가장 가까운 비상구</text>
   <text x="${MB.x + 18}" y="580" font-size="11" fill="#333">Nearest emergency exit · <tspan fill="#1d5aa6">Lối thoát hiểm gần nhất</tspan></text>
-  ${evExitIcon(MB.x + 56, 630, 1.9)}${mainEx ? evNumIcon(mainEx.no, MB.x + 128, 630, 1.9, true) : ''}
+  ${evSignImg(MB.x + 56, 630, 60, 62)}${mainEx ? evNumIcon(mainEx.no, MB.x + 128, 630, 1.9, true) : ''}
   <text x="${MB.x + 172}" y="624" font-size="20" font-weight="800" fill="#1b1b1b">${mainEx ? evE(mainEx.no) + '번 비상구' : '비상구 확인 필요'}</text>
-  <text x="${MB.x + 172}" y="646" font-size="12.5" fill="#333">${main ? '빨간 화살표(실선)를 따라 이동' : '동선을 확인해 주세요'}</text>
-  <text x="${MB.x + 18}" y="694" font-size="13" font-weight="600" fill="#1b1b1b">${altEx.length ? `막히면 ${evE(altEx.map((e) => e.no + '번').join(', '))} 비상구로 대피합니다. (점선 = 보조 피난로)` : '연기·불길로 막히면 반대 방향 통로로 대피합니다.'}</text>
+  <text x="${MB.x + 172}" y="646" font-size="12.5" fill="#333">${guide ? evE(guide) : main ? '빨간 화살표(실선)를 따라 이동' : '동선을 확인해 주세요'}</text>
+  <text x="${MB.x + 18}" y="694" font-size="13" font-weight="600" fill="#1b1b1b">${blk ? evE(blk) : altEx.length ? `막히면 ${evE(altEx.map((e) => e.no + '번').join(', '))} 비상구로 대피합니다. (점선 = 보조 피난로)` : '연기·불길로 막히면 반대 방향 통로로 대피합니다.'}</text>
   <text x="${MB.x + 18}" y="714" font-size="10.5" fill="#444">${altEx.length ? `If blocked, use exit ${altEx.map((e) => e.no).join(', ')}. (dashed = alternate route)` : 'If blocked, use the opposite route.'}</text>
   <text x="${MB.x + 18}" y="730" font-size="10.5" fill="#1d5aa6">${altEx.length ? `Nếu bị chặn, dùng lối ${altEx.map((e) => e.no).join(', ')}. (nét đứt = lối phụ)` : 'Nếu bị chặn, đi theo hướng ngược lại.'}</text>
   <rect x="740" y="532" width="${EV_W - 760}" height="236" rx="12" fill="#f4f5f7"/>
@@ -17650,7 +17656,7 @@ function renderEvac() {
   $('#evBody').innerHTML = `${!evSaved() ? `<div class="ev-draft"><span><b>초안 ${L.length}장</b> — 보내주신 '현장 피난대피훈련' 도면의 동선·비상구·스피드도어를 그대로 옮기고, 출발점(빨간 점) 위치에 붙이도록 배치했습니다. 확인 후 <b>저장</b>하세요.</span><button class="btn sm" id="evSaveAll">초안 전체 저장</button></div>` : ''}
     <div class="ev-f"><button class="${!EV_FB ? 'on' : ''}" data-b="">전체 ${L.length}</button>${fl.map((f) => `<button class="${EV_FB === f ? 'on' : ''}" data-b="${f}">${esc(EV2F[f].label)} ${L.filter((s) => s.f === f).length}</button>`).join('')}</div>
     <div class="ev-floors">${fl.map((f) => `<button class="hbtn" data-net="${f}">✏️ ${esc(EV2F[f].label)} 동선</button>`).join('')}</div>
-    <div class="ev-grid">${list.map((s) => { const N = evNet(s.f); const ps = evPathsWith(s.f, evPts(s.here)[0] || [0, 0]); const m = ps[0] && N.exits[ps[0].id];
+    <div class="ev-grid">${list.map((s) => { const N = evNet(s.f); const ps = evPathsWith(s.f, evPts(s.here)[0] || [0, 0]); const m = (s.mainEx && N.exits[s.mainEx]) || (ps[0] && N.exits[ps[0].id]);
       return `<div class="ev-card"><div class="ev-th" data-id="${s.id}"><span class="ev-no">${s.no}</span><span class="ev-fl">${esc(EV2F[s.f].label)}</span></div>
       <div class="ev-b"><b>${esc(s.b || '')} ${esc(s.place || '')}</b><span>${m ? `가까운 비상구 <em>${esc(m.no)}번</em>` : '<em>동선 연결 확인</em>'} · 방향 ${['위', '오른쪽', '아래', '왼쪽'][Math.round((+s.face || 0) / 90) % 4]}</span></div>
       <div class="ev-a"><button class="hbtn" data-v="${s.id}">보기</button><button class="hbtn" data-e="${s.id}">수정</button></div></div>`; }).join('') || '<p class="muted">안내도가 없습니다</p>'}</div>`;
@@ -17750,13 +17756,20 @@ function edPanel() {
   } else {
     const sh = ED.sh; const here = evPts(sh.here)[0]; const ps = evPathsWith(ED.f, here, ED.net); const m = ps[0] && N.exits[ps[0].id];
     h += `<div class="ed-g2"><label class="ed-fl">번호<input id="edNo" value="${esc(sh.no)}" inputmode="numeric"></label><label class="ed-fl">건물<input id="edB" value="${esc(sh.b || '')}"></label></div>
-      <label class="ed-fl">붙이는 위치 이름<input id="edPlace" value="${esc(sh.place || '')}" placeholder="예: 배추세척실 앞"></label>
+      <label class="ed-fl">위치 이름 <small class="ed-sm">안내도 맨 위 제목 · "${esc(evCfg().site)} ${esc(sh.b || '')} ○○○"</small><input id="edPlace" value="${esc(sh.place || '')}" placeholder="예: 배추세척실 앞"></label>
+      <label class="ed-fl">도면 위 이름 <small class="ed-sm">도면 오른쪽 위 글자</small><input id="edMapL" value="${esc(sh.mapLabel != null ? sh.mapLabel : '')}" placeholder="${esc(EV2F[ED.f].label)}"></label>
       <p class="ed-hint">📍 도면을 누르거나 파란 점을 끌어 <b>안내도를 붙일 자리</b>를 정하세요.</p>
       <div class="ed-lb">바라보는 방향 <small>안내도를 붙인 벽을 보고 섰을 때 앞쪽</small></div>
       <div class="ed-face">${[[0, '▲ 위'], [90, '▶ 오른쪽'], [180, '▼ 아래'], [270, '◀ 왼쪽']].map(([a, t]) => `<button class="${(+sh.face || 0) === a ? 'on' : ''}" data-face="${a}">${t}</button>`).join('')}<button data-face="auto">가까운 벽 자동</button></div>
       <div class="ed-lb">도면 확대 <small>${(+sh.zoom || 1) > 1 ? (Math.round((+sh.zoom) * 10) / 10) + '배 · 내 대피로 중심' : '층 전체'}</small></div>
       <input type="range" id="edZoom" min="1" max="3" step="0.25" value="${+sh.zoom || 1}">
-      <div class="ed-near">${m ? `가장 가까운 비상구 <b>${esc(m.no)}번</b>${ps[1] ? ` · 다음 ${esc(N.exits[ps[1].id].no)}번` : ''}` : '<b>동선에 연결되지 않았습니다</b> — 빨간 동선 가까이에 놓거나 동선을 이어 주세요.'}</div>
+      <div class="ed-box"><div class="ed-lb">가장 가까운 비상구 <small>${m ? `자동 계산: ${esc(m.no)}번` : '자동 계산 안 됨'}</small></div>
+        <select id="edMain" class="ed-selx"><option value="">자동${m ? ` (${esc(m.no)}번)` : ''}</option>${Object.entries(N.exits).sort((a, b) => (+a[1].no || 0) - (+b[1].no || 0)).map(([id, e]) => `<option value="${id}" ${sh.mainEx === id ? 'selected' : ''}>${esc(e.no)}번 비상구</option>`).join('')}</select>
+        <label class="ed-fl">안내 문구 <small class="ed-sm">비상구 번호 아래 한 줄</small><input id="edGuide" value="${esc(sh.guideTxt || '')}" placeholder="빨간 화살표(실선)를 따라 이동"></label>
+        <div class="ed-lb">막히면 대피할 비상구 <small>${sh.altMode === 'manual' ? '직접 고름' : '자동'}</small></div>
+        <div class="ed-face ed-dash"><button class="${sh.altMode !== 'manual' ? 'on' : ''}" data-alt="auto">자동</button><button class="${sh.altMode === 'manual' ? 'on' : ''}" data-alt="manual">직접 고르기</button></div>
+        ${sh.altMode === 'manual' ? `<div class="ed-chips">${Object.entries(N.exits).sort((a, b) => (+a[1].no || 0) - (+b[1].no || 0)).map(([id, e]) => `<label class="${String(sh.altEx || '').split(',').includes(id) ? 'on' : ''}"><input type="checkbox" data-altx="${id}" ${String(sh.altEx || '').split(',').includes(id) ? 'checked' : ''}>${esc(e.no)}번</label>`).join('')}</div>` : ''}
+        <label class="ed-fl">막혔을 때 문구 <small class="ed-sm">비우면 자동 ("막히면 ○번 비상구로 대피합니다.")</small><input id="edBlk" value="${esc(sh.blockTxt || '')}" placeholder="예: 막히면 8번, 9번 비상구로 대피합니다."></label></div>
       <div class="ed-row"><button class="hbtn" id="edToNet">✏️ 이 층 동선 고치기</button><button class="hbtn" id="edPrev">미리보기</button></div>
       ${!ED.isNew ? '<div class="ed-row"><button class="hbtn danger" id="edDelSheet">이 안내도 삭제</button></div>' : ''}`;
   }
@@ -17779,7 +17792,10 @@ function edPanel() {
   B('#edDoorRot', () => { edPush(); const d = N.doors[ED.sel.id]; [d.w, d.h] = [d.h, d.w]; edDraw(); });
   if (ED.mode === 'sheet') {
     const sh = ED.sh; const bind = (id, k) => { const el = P.querySelector(id); if (el) el.oninput = () => { sh[k] = k === 'no' ? (+el.value || el.value) : el.value; ED.dirty = true; }; };
-    bind('#edNo', 'no'); bind('#edB', 'b'); bind('#edPlace', 'place');
+    bind('#edNo', 'no'); bind('#edB', 'b'); bind('#edPlace', 'place'); bind('#edMapL', 'mapLabel'); bind('#edGuide', 'guideTxt'); bind('#edBlk', 'blockTxt');
+    const mn = P.querySelector('#edMain'); if (mn) mn.onchange = () => { edPush(); if (mn.value) sh.mainEx = mn.value; else delete sh.mainEx; edPanel(); edDraw(); };
+    P.querySelectorAll('[data-alt]').forEach((b) => b.onclick = () => { edPush(); sh.altMode = b.dataset.alt; if (sh.altMode === 'manual' && sh.altEx == null) { const all = evPathsWith(ED.f, evPts(sh.here)[0], ED.net); const mid = sh.mainEx || ps2a(all); const ps2 = all.filter((p) => p.id !== mid); sh.altEx = ps2.slice(0, 2).map((p) => p.id).join(','); } edPanel(); });
+    P.querySelectorAll('[data-altx]').forEach((c) => c.onchange = () => { edPush(); const set = new Set(String(sh.altEx || '').split(',').filter(Boolean)); if (c.checked) set.add(c.dataset.altx); else set.delete(c.dataset.altx); sh.altEx = [...set].join(','); edPanel(); });
     P.querySelectorAll('[data-face]').forEach((b) => b.onclick = async () => { edPush(); if (b.dataset.face === 'auto') { const h2 = evPts(sh.here)[0]; sh.face = await evAutoFace(ED.f, h2[0], h2[1]); toast('가장 가까운 벽 쪽: ' + ['위', '오른쪽', '아래', '왼쪽'][sh.face / 90]); } else sh.face = +b.dataset.face; edPanel(); edDraw(); });
     const z = P.querySelector('#edZoom'); if (z) z.oninput = () => { sh.zoom = +z.value; ED.dirty = true; const lb = z.previousElementSibling.querySelector('small'); if (lb) lb.textContent = sh.zoom > 1 ? sh.zoom + '배 · 내 대피로 중심' : '층 전체'; };
     B('#edToNet', () => { ED.back = { sh: ED.sh, isNew: ED.isNew }; ED.mode = 'net'; ED.tool = 'select'; ED.sel = null; edUI(); edDraw(); });
@@ -17787,6 +17803,7 @@ function edPanel() {
     B('#edDelSheet', () => edDelSheet());
   }
 }
+function ps2a(ps) { return ps[0] ? ps[0].id : ''; }
 function edDelSel() { const s = ED.sel; if (!s) return; edPush(); delete ED.net[s.k === 'line' ? 'lines' : s.k === 'exit' ? 'exits' : 'doors'][s.id]; ED.sel = null; edPanel(); edDraw(); }
 /* 스냅: 직각 + 기존 동선에 붙이기 */
 function edSnap(q, last) {
